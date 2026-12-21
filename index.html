@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoffeeBilash | Fresh Coffee &amp; Homemade Pastries</title>
+  <link rel="icon" type="image/png" href="images/cb-monogram.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Lobster+Two:ital,wght@1,700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ======================================================================
+       CoffeeBilash Preview — Savoy-Inspired Smooth Scroll, Pinning & Parallax
+       Palette Preserved: #3E2723, #8B4513, #FFF8DC, #2C3E50
+       Fonts Preserved: Bornomala (Headings) + UbuntuSans (Body)
+       ====================================================================== */
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    /* 1. Cream Curtain Preloader & Page Transition */
+    .cb-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #FFF8DC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      padding: 1.5rem;
+      pointer-events: all;
+    }
+    .cb-curtain-mark {
+      width: min(96px, 24vw);
+      height: min(96px, 24vw);
+      border-radius: 50%;
+      background: #3E2723;
+      color: #FFF8DC;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 30px rgba(62, 39, 35, 0.22);
+      animation: cbPulse 1.4s ease-in-out infinite;
+    }
+    .cb-curtain-mark img {
+      width: 60%;
+      height: 60%;
+      object-fit: contain;
+      display: block;
+    }
+    .cb-curtain-wordmark {
+      height: clamp(42px, 10vw, 62px);
+      width: auto;
+      display: block;
+    }
+    .cb-curtain-text {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #8B4513;
+      letter-spacing: 0.02em;
+    }
+    @keyframes cbPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* 2. Right-Edge Vertical Scroll Progress Bar */
+    .cb-scroll-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 3px;
+      height: 100vh;
+      background: rgba(139, 69, 19, 0.1);
+      z-index: 900;
+      pointer-events: none;
+    }
+    @media (min-width: 768px) {
+      .cb-scroll-progress {
+        width: 4px;
+      }
+    }
+    .cb-scroll-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #8B4513 0%, #D4A373 100%);
+      transform-origin: top center;
+      transform: scaleY(0);
+    }
+
+    /* 3. Savoy-Style Pill-Arrow CTA Button */
+    .cb-pill-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.48rem 0.52rem 0.48rem 1.2rem;
+      min-height: 44px;
+      border-radius: 999px;
+      background: #FFFDF5;
+      color: #3E2723;
+      border: 2px solid #8B4513;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 24px rgba(38, 22, 19, 0.22);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, color 0.3s ease;
+      cursor: pointer;
+    }
+    @media (min-width: 640px) {
+      .cb-pill-cta {
+        gap: 0.75rem;
+        padding: 0.55rem 0.6rem 0.55rem 1.45rem;
+        font-size: 0.96rem;
+      }
+    }
+    .cb-pill-cta-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #8B4513;
+      color: #FFF8DC;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+      flex-shrink: 0;
+    }
+    .cb-pill-cta:hover {
+      transform: translateY(-2px);
+      background: #8B4513;
+      color: #FFF8DC;
+    }
+    .cb-pill-cta:hover .cb-pill-cta-badge {
+      background: #FFF8DC;
+      color: #8B4513;
+      transform: translateX(3px);
+    }
+
+    .hero-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.72rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #FFF8DC;
+      border: 1.5px solid rgba(255, 248, 220, 0.45);
+      background: rgba(62, 39, 35, 0.5);
+      backdrop-filter: blur(6px);
+      transition: all 0.25s ease;
+    }
+    @media (min-width: 640px) {
+      .hero-btn-secondary {
+        padding: 0.82rem 1.5rem;
+        font-size: 0.94rem;
+      }
+    }
+    .hero-btn-secondary:hover {
+      background: rgba(255, 248, 220, 0.16);
+      border-color: #D4A373;
+      transform: translateY(-2px);
+    }
+
+    /* Header Theme Accent */
+    .site-header {
+      background: #3E2723 !important;
+      color: #FFF8DC;
+      border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+    }
+
+    /* 4. Hero Crystal-Clear Sequential Promo Video Cinema Stage (No Text Overlay) */
+    .hero-savoy {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 250px;
+      max-height: 74svh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #1B0F0C;
+    }
+    .hero-video-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      transform: scale(1.06);
+      transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-savoy.is-revealed .hero-video-stage {
+      transform: scale(1);
+    }
+    .hero-video-reel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1), transform 5.8s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+    .hero-video-reel.is-active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 1;
+    }
+    /* Sweeping Golden Cinema Flare on Reel Transitions */
+    .hero-cinema-flare {
+      position: absolute;
+      inset: -20%;
+      z-index: 2;
+      background: linear-gradient(
+        115deg,
+        transparent 32%,
+        rgba(255, 248, 220, 0.22) 48%,
+        rgba(212, 163, 115, 0.28) 52%,
+        transparent 68%
+      );
+      opacity: 0;
+      transform: translateX(-60%);
+      pointer-events: none;
+    }
+    /* Seamless multi-stop eased bottom feather so hero video melts smoothly into cream section */
+    .hero-bottom-feather {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 52px;
+      z-index: 2;
+      background: linear-gradient(
+        to top,
+        #FFF8DC 0%,
+        rgba(255, 248, 220, 0.96) 10%,
+        rgba(255, 248, 220, 0.84) 24%,
+        rgba(255, 248, 220, 0.62) 42%,
+        rgba(255, 248, 220, 0.36) 62%,
+        rgba(255, 248, 220, 0.14) 80%,
+        rgba(255, 248, 220, 0.03) 92%,
+        rgba(255, 248, 220, 0) 100%
+      );
+      pointer-events: none;
+    }
+    /* Minimal Text-Free Progress Bars */
+    .hero-reel-bars {
+      position: relative;
+      z-index: 3;
+      width: min(520px, 88%);
+      margin: 0 auto 1.35rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+    }
+    .hero-reel-btn {
+      padding: 0.55rem 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .hero-reel-track {
+      display: block;
+      width: 100%;
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(255, 253, 245, 0.36);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      transition: height 0.2s ease, background 0.2s ease;
+    }
+    .hero-reel-btn.is-active .hero-reel-track,
+    .hero-reel-btn:hover .hero-reel-track {
+      height: 5px;
+      background: rgba(255, 253, 245, 0.55);
+    }
+    .hero-reel-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #D4A373 0%, #FFFDF5 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    @media (min-width: 640px) {
+      .hero-savoy {
+        aspect-ratio: 16 / 9;
+        max-height: 78vh;
+      }
+      .hero-reel-bars {
+        margin-bottom: 1.75rem;
+        gap: 0.65rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-savoy {
+        aspect-ratio: auto;
+        height: clamp(540px, 86vh, 860px);
+        max-height: none;
+      }
+      .hero-bottom-feather {
+        height: 72px;
+      }
+      .hero-reel-bars {
+        width: 560px;
+        margin-bottom: 2.1rem;
+      }
+    }
+
+    .hero-savoy .tilt-card {
+      background: rgba(38, 22, 19, 0.76);
+      border: 1px solid rgba(212, 163, 115, 0.32);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 1.1rem;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42);
+    }
+    .hero-savoy .tilt-photo {
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+      aspect-ratio: 4 / 3;
+    }
+    .hero-savoy .tilt-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-savoy .tilt-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .hero-savoy .tilt-meta h3 {
+      color: #FFF8DC;
+    }
+    .hero-savoy .tilt-meta span {
+      color: #D4A373;
+    }
+    .hero-savoy .tilt-price-tag {
+      color: #FFF8DC;
+      font-weight: 700;
+      font-size: 1.15rem;
+      white-space: nowrap;
+    }
+
+    .hero-combo-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(212, 163, 115, 0.25);
+      transform: translateZ(20px);
+    }
+    .hero-combo-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid rgba(212, 163, 115, 0.55);
+      flex-shrink: 0;
+    }
+    .hero-combo-text {
+      font-size: 0.82rem;
+      color: rgba(255, 248, 220, 0.88);
+      line-height: 1.35;
+    }
+    .hero-combo-text strong {
+      color: #FFF8DC;
+      display: block;
+      font-size: 0.88rem;
+    }
+
+    /* 5. Section 2: Rotating Text Ring Showcase ("Every Cup Brewed With...") */
+    .cb-ring-section {
+      position: relative;
+      padding: 3.5rem 0;
+      background-color: var(--color-bg);
+      background-image: var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-bean-pattern);
+      background-size: 76px 76px, 66px 66px, 72px 72px, 62px 62px, 100% 540px;
+      background-position: 17% 32%, 82% 24%, 10% 72%, 86% 74%, center top;
+      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat-y;
+      overflow-x: clip;
+      overflow-y: visible;
+      text-align: center;
+      z-index: 6;
+    }
+    .cb-ring-bottom-wave {
+      position: absolute;
+      left: 0;
+      bottom: -66px;
+      width: 100%;
+      height: 68px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 7;
+      line-height: 0;
+    }
+    .cb-ring-bottom-wave svg {
+      display: block;
+      width: 108%;
+      height: 100%;
+      margin-left: -4%;
+      transform-origin: top center;
+      will-change: transform;
+    }
+    @media (min-width: 901px) {
+      .cb-ring-bottom-wave {
+        bottom: -112px;
+        height: 114px;
+      }
+    }
+    .cb-ring-section h2 {
+      font-family: 'Lobster Two', 'Galada', 'Bornomala', cursive;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.85rem, 7.2vw, 5.5rem);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: #8B4513;
+      text-shadow: 4px 5px 0 #E8D2A6;
+      max-width: 14ch;
+      margin: 0.25rem auto 0;
+    }
+    .cb-kinetic-brand {
+      display: inline-block;
+      font-size: clamp(3.75rem, 10.4vw, 7.85rem);
+      line-height: 1.05;
+      color: #6E2C0B;
+      text-shadow: 5px 6px 0 #E5CD9B;
+      margin-top: 0.12rem;
+      min-height: 1.06em;
+    }
+    .cb-kt-char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+    html[lang="bn"] .cb-ring-section h2 {
+      font-family: 'Galada', 'Bornomala', cursive;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.24;
+      letter-spacing: 0;
+    }
+    html[lang="bn"] .cb-kinetic-brand {
+      font-size: clamp(3.5rem, 9.6vw, 7.1rem);
+      line-height: 1.22;
+    }
+    .cb-corner-leaf {
+      position: absolute;
+      width: 105px;
+      height: 105px;
+      opacity: 0.1;
+      color: #8B4513;
+      pointer-events: none;
+    }
+    .cb-corner-leaf.tl { top: -12px; left: -16px; }
+    .cb-corner-leaf.br { bottom: -12px; right: -16px; transform: rotate(180deg); }
+
+    .cb-ring-wrap {
+      position: relative;
+      width: min(250px, 72vw);
+      height: min(220px, 64vw);
+      margin: 1.5rem auto 0;
+      display: grid;
+      place-items: center;
+      z-index: 6;
+    }
+    .cb-ring-cup-stage {
+      position: relative;
+      width: 100%;
+      z-index: 5;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      will-change: transform;
+    }
+    .cb-cup-idle {
+      position: relative;
+      width: 100%;
+      animation: cbCupHover 4.2s ease-in-out infinite;
+    }
+    @keyframes cbCupHover {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
+    }
+    .cb-floating-cup {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 20px 24px rgba(38, 22, 19, 0.34));
+    }
+    .cb-cup-steam {
+      position: absolute;
+      top: -16%;
+      left: 44%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .cb-cup-steam span {
+      display: block;
+      width: 12px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 253, 245, 0.65) 0%, transparent 72%);
+      filter: blur(4px);
+      animation: cbCupSteamRise 3.2s ease-in-out infinite;
+    }
+    .cb-cup-steam span:nth-child(2) {
+      height: 56px;
+      animation-delay: 0.8s;
+    }
+    .cb-cup-steam span:nth-child(3) {
+      height: 38px;
+      animation-delay: 1.6s;
+    }
+    @keyframes cbCupSteamRise {
+      0% { opacity: 0.12; transform: translateY(8px) scaleX(0.9); }
+      50% { opacity: 0.72; }
+      100% { opacity: 0; transform: translateY(-30px) scaleX(1.35); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cb-cup-idle, .cb-cup-steam span {
+        animation: none !important;
+      }
+    }
+    @media (min-width: 768px) {
+      .cb-ring-section {
+        padding: 5.5rem 0;
+      }
+      .cb-ring-section h2 {
+      font-family: 'Lobster Two', 'Galada', 'Bornomala', cursive;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.85rem, 7.2vw, 5.5rem);
+      line-height: 1.04;
+      letter-spacing: -0.015em;
+      color: #8B4513;
+      text-shadow: 4px 5px 0 #E8D2A6;
+      max-width: 14ch;
+      margin: 0.25rem auto 0;
+    }
+    .cb-kinetic-brand {
+      display: inline-block;
+      font-size: clamp(3.75rem, 10.4vw, 7.85rem);
+      line-height: 1.05;
+      color: #6E2C0B;
+      text-shadow: 5px 6px 0 #E5CD9B;
+      margin-top: 0.12rem;
+      min-height: 1.06em;
+    }
+    .cb-kt-char {
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+    html[lang="bn"] .cb-ring-section h2 {
+      font-family: 'Galada', 'Bornomala', cursive;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.24;
+      letter-spacing: 0;
+    }
+    html[lang="bn"] .cb-kinetic-brand {
+      font-size: clamp(3.5rem, 9.6vw, 7.1rem);
+      line-height: 1.22;
+    }
+    .cb-corner-leaf {
+        width: 190px;
+        height: 190px;
+        opacity: 0.14;
+      }
+      .cb-corner-leaf.tl { top: -15px; left: -20px; }
+      .cb-corner-leaf.br { bottom: -15px; right: -20px; }
+      .cb-ring-wrap {
+        width: min(320px, 78vw);
+        height: min(275px, 68vw);
+        margin: 4.5rem auto 0;
+      }
+    }
+
+    /* 6. Section 3: Storytelling Spotlight (Split Scenic Highlight + Calligraphy) */
+    .cb-spotlight {
+      position: relative;
+      background: #1A0F0A;
+      padding: 2.75rem 0;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .cb-spotlight-backdrop {
+      display: none;
+    }
+    .cb-spotlight > .container {
+      position: relative;
+      z-index: 2;
+    }
+    .cb-spotlight-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .cb-spotlight-left {
+      position: relative;
+    }
+    .cb-spotlight-copy {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+    .cb-chapter-panel {
+      position: relative;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: stretch;
+      min-height: 210px;
+      background: #1A0F0A;
+      border: 1px solid rgba(255, 248, 220, 0.12);
+      box-shadow: 0 20px 44px rgba(15, 8, 5, 0.36);
+    }
+    .cb-panel-bg {
+      order: 2;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 210px;
+      overflow: hidden;
+    }
+    .cb-panel-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cb-panel-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #1A0F0A 0%, rgba(26, 15, 10, 0.55) 18%, transparent 45%);
+    }
+    .cb-chapter-content {
+      order: 1;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 1.15rem 0.65rem 1.15rem 1.15rem;
+    }
+    .cb-chapter-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8B4513;
+      margin-bottom: 0.45rem;
+    }
+    .cb-chapter-panel h2 {
+      font-family: 'Lobster Two', 'Galada', 'Bornomala', cursive;
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(1.55rem, 5.6vw, 2.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: #FFFDF7;
+      margin-bottom: 0.95rem;
+      text-shadow: 0 4px 18px rgba(18, 9, 5, 0.4);
+    }
+    .cb-spotlight .cb-pill-cta {
+      padding: 0.36rem 0.4rem 0.36rem 0.85rem;
+      min-height: 36px;
+      font-size: 0.78rem;
+      gap: 0.45rem;
+    }
+    .cb-spotlight .cb-pill-cta-badge {
+      width: 26px;
+      height: 26px;
+      font-size: 0.85rem;
+    }
+    html[lang="bn"] .cb-chapter-panel h2 {
+      font-family: 'Galada', 'Bornomala', cursive;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 1.24;
+      letter-spacing: 0;
+    }
+    .cb-spotlight .cb-pill-cta {
+      background: #FFFDF7;
+      color: #3E2723;
+      border-color: rgba(255, 253, 247, 0.9);
+      box-shadow: 0 12px 28px rgba(15, 8, 5, 0.34);
+    }
+    .cb-spotlight .cb-pill-cta:hover,
+    .cb-spotlight .cb-pill-cta:focus-visible {
+      background: #8B4513;
+      color: #FFF8DC;
+      border-color: #D4A373;
+      transform: translateY(-2px);
+    }
+    .cb-spotlight .cb-pill-cta:hover .cb-pill-cta-badge,
+    .cb-spotlight .cb-pill-cta:focus-visible .cb-pill-cta-badge {
+      background: #FFF8DC;
+      color: #8B4513;
+      transform: translateX(3px);
+    }
+
+    @media (min-width: 640px) and (max-width: 900px) {
+      .cb-spotlight-copy {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+      }
+      .cb-chapter-panel[data-panel="2"] {
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        align-items: stretch;
+      }
+      .cb-chapter-panel[data-panel="2"] .cb-panel-bg {
+        order: 2;
+        aspect-ratio: auto;
+        min-height: 250px;
+      }
+      .cb-chapter-panel[data-panel="2"] .cb-panel-bg::after {
+        background: linear-gradient(90deg, rgba(35, 21, 14, 0.9) 0%, transparent 32%);
+      }
+      .cb-chapter-panel[data-panel="2"] .cb-chapter-content {
+        order: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 1.75rem;
+      }
+    }
+
+    @media (min-width: 901px) {
+      .cb-spotlight {
+        min-height: 100vh;
+        padding: 5rem 0 4rem;
+        display: flex;
+        align-items: center;
+      }
+      .cb-spotlight-backdrop {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 38%;
+        right: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .cb-spotlight-bg {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: scale(1.05);
+        will-change: opacity, transform;
+      }
+      .cb-spotlight-bg.is-first {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .cb-spotlight-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+      .cb-spotlight-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(90deg, #1A0F0A 0%, rgba(26, 15, 10, 0.72) 10%, rgba(26, 15, 10, 0.22) 22%, transparent 40%);
+        pointer-events: none;
+      }
+      .cb-spotlight-grid {
+        grid-template-columns: minmax(0, 440px);
+        align-items: center;
+      }
+      .cb-spotlight-copy {
+        display: block;
+        position: relative;
+        min-height: 280px;
+      }
+      .cb-chapter-panel {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: translateY(22px);
+        pointer-events: none;
+        min-height: 0;
+        display: block;
+        background: transparent;
+        border-radius: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        overflow: visible;
+        will-change: transform, opacity;
+      }
+      .cb-chapter-panel.is-first {
+        position: relative;
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      .cb-panel-bg {
+        display: none;
+      }
+      .cb-chapter-content {
+        padding: 0;
+      }
+      .cb-chapter-panel h2 {
+        font-size: clamp(3.15rem, 4.9vw, 4.45rem);
+        margin-bottom: 1.75rem;
+        max-width: 11ch;
+      }
+    }
+
+    /* 7. Section 4: Bento Category Grid ("Happiness in Every Sip") */
+    .cb-bento-section {
+      position: relative;
+      padding: 2.75rem 0 3.75rem;
+      background-color: #FFFDF5;
+      background-image: var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-bean-pattern);
+      background-size: 72px 72px, 64px 64px, 68px 68px, 100% 540px;
+      background-position: 6% 18%, 93% 44%, 8% 82%, center top;
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat-y;
+      z-index: 4;
+    }
+    .cb-wave-transition {
+      position: absolute;
+      top: -68px;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 5;
+      line-height: 0;
+    }
+    .cb-wave-transition svg {
+      display: block;
+      width: 108%;
+      height: 100%;
+      margin-left: -4%;
+      transform-origin: bottom center;
+      will-change: transform;
+    }
+    @media (min-width: 901px) {
+      .cb-bento-section {
+        padding: 3.5rem 0 4.5rem;
+      }
+      .cb-wave-transition {
+        top: -114px;
+        height: 116px;
+      }
+    }
+    .cb-bento-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+      margin-top: 1.75rem;
+    }
+    .cb-bento-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 185px;
+      background: #3E2723;
+      color: #FFF8DC;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .cb-bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px rgba(38, 22, 19, 0.24);
+    }
+    .cb-bento-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .cb-bento-card:hover img {
+      transform: scale(1.07);
+    }
+    .cb-bento-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(38, 22, 19, 0.1) 0%, rgba(38, 22, 19, 0.84) 100%);
+    }
+    .cb-bento-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .cb-bento-content h3 {
+      color: #FFF8DC;
+      font-size: 1.28rem;
+      margin-bottom: 0.2rem;
+    }
+    .cb-bento-content span {
+      font-size: 0.84rem;
+      color: rgba(255, 248, 220, 0.86);
+    }
+    .cb-bento-plus {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #8B4513;
+      color: #FFF8DC;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease;
+    }
+    .cb-bento-card:hover .cb-bento-plus {
+      transform: rotate(90deg) scale(1.08);
+    }
+    @media (min-width: 600px) {
+      .cb-bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.1rem;
+      }
+      .cb-bento-card {
+        min-height: 215px;
+      }
+      .cb-bento-5 {
+        grid-column: span 2;
+      }
+    }
+    @media (min-width: 901px) {
+      .cb-bento-section {
+        padding: 5.5rem 0;
+      }
+      .cb-bento-grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 1.25rem;
+        margin-top: 2.5rem;
+      }
+      .cb-bento-card {
+        border-radius: 24px;
+      }
+      .cb-bento-content {
+        padding: 1.5rem;
+      }
+      .cb-bento-content h3 {
+        font-size: 1.45rem;
+      }
+      .cb-bento-1 { grid-column: span 5; min-height: 290px; }
+      .cb-bento-2 { grid-column: span 4; min-height: 290px; }
+      .cb-bento-3 { grid-column: span 3; min-height: 290px; }
+      .cb-bento-4 { grid-column: span 6; min-height: 230px; }
+      .cb-bento-5 { grid-column: span 6; min-height: 230px; }
+    }
+    .cb-offer-countdown {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem 1rem;
+      margin-top: 1.2rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #3E2723 0%, #5D3425 100%);
+      color: #FFF8DC;
+      box-shadow: 0 12px 28px rgba(62, 39, 35, 0.18);
+    }
+    .cb-offer-timer-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFD580;
+    }
+    .cb-offer-timer-digits {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .cb-offer-timer-box {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.2rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 10px;
+      background: rgba(255, 248, 220, 0.14);
+      border: 1px solid rgba(255, 213, 128, 0.28);
+      font-weight: 800;
+      font-size: 1rem;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+    .cb-offer-timer-box small {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #FFD580;
+    }
+    .cb-offer-badge {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #D84315 0%, #B71C1C 100%);
+      color: #FFFDF5;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      box-shadow: 0 8px 18px rgba(183, 28, 28, 0.38);
+      border: 1px solid rgba(255, 248, 220, 0.35);
+    }
+    .cb-offer-badge svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .cb-offer-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      margin-top: 0.45rem;
+    }
+    .cb-offer-now {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #FFD580;
+    }
+    .cb-offer-old {
+      font-size: 0.84rem;
+      color: rgba(255, 248, 220, 0.65);
+      text-decoration: line-through;
+    }
+
+    /* 8. Section 5: Parallax "What's in Our Brew?" */
+    .cb-parallax-section {
+      position: relative;
+      padding: 4.25rem 0;
+      background: var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-bean-pattern), linear-gradient(180deg, #FFF8DC 0%, #F7E8C8 100%);
+      background-size: 76px 76px, 66px 66px, 70px 70px, 62px 62px, 100% 540px, 100% 100%;
+      background-position: 18% 72%, 82% 24%, 7% 34%, 92% 78%, center top, center;
+      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat-y, no-repeat;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cb-parallax-title {
+      position: relative;
+      z-index: 3;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .cb-parallax-title h2 {
+      font-size: clamp(1.85rem, 6vw, 4rem);
+      color: #3E2723;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .cb-parallax-title p {
+      font-size: clamp(0.95rem, 2.6vw, 1.08rem);
+      color: #2C3E50;
+      max-width: 540px;
+      margin: 0 auto 1.65rem;
+    }
+    .cb-float-item {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+    }
+    .cb-float-bean {
+      width: 38px !important;
+      height: 38px !important;
+      opacity: 0.42;
+      filter: drop-shadow(0 10px 14px rgba(62, 39, 35, 0.18));
+    }
+    .cb-float-blur {
+      filter: blur(2.5px) drop-shadow(0 8px 12px rgba(62, 39, 35, 0.14));
+      opacity: 0.35;
+    }
+    @media (min-width: 768px) {
+      .cb-parallax-section {
+        padding: 7rem 0;
+      }
+      .cb-parallax-title p {
+        margin-bottom: 2rem;
+      }
+      .cb-float-bean {
+        width: 58px !important;
+        height: 58px !important;
+        opacity: 1;
+      }
+      .cb-float-blur {
+        opacity: 0.72;
+      }
+    }
+
+    /* 9. Signature Menu & Slide-In Order Drawer */
+    .sig-section {
+      padding: 3.25rem 0 4rem;
+      background-color: var(--color-bg-soft);
+      background-image: var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-bean-pattern);
+      background-size: 72px 72px, 64px 64px, 68px 68px, 100% 540px;
+      background-position: 5% 22%, 94% 52%, 6% 84%, center top;
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat-y;
+      border-top: 1px solid var(--color-border);
+    }
+    .sig-filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.75rem;
+    }
+    .sig-filter-btn {
+      padding: 0.55rem 1.05rem;
+      min-height: 42px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(139, 69, 19, 0.24);
+      background: #FFFFFF;
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .sig-filter-btn:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      transform: translateY(-1px);
+    }
+    .sig-filter-btn.active {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #FFF8DC;
+      box-shadow: 0 6px 16px rgba(139, 69, 19, 0.28);
+    }
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .sig-section {
+        padding: 4rem 0 4.75rem;
+      }
+      .sig-filter-bar {
+        gap: 0.75rem;
+        margin-bottom: 2.25rem;
+      }
+      .sig-filter-btn {
+        padding: 0.6rem 1.35rem;
+        font-size: 0.92rem;
+      }
+      .sig-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .sig-section {
+        padding: 5rem 0 5.5rem;
+      }
+      .sig-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+    }
+    .sig-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .sig-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+    .sig-card[hidden] {
+      display: none;
+    }
+    .sig-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: #EFE4D6;
+    }
+    .sig-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .sig-card:hover .sig-img-wrap img {
+      transform: scale(1.06);
+    }
+    .sig-cat-pill {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(62, 39, 35, 0.86);
+      color: #FFF8DC;
+      backdrop-filter: blur(6px);
+    }
+    .sig-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .sig-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+    .sig-top-row h3 {
+      font-size: 1.25rem;
+      color: var(--color-nav-footer);
+    }
+    .sig-price {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--color-primary);
+      white-space: nowrap;
+    }
+    .sig-desc {
+      font-size: 0.92rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.25rem;
+      flex: 1;
+    }
+    .sig-add-btn {
+      width: 100%;
+      padding: 0.78rem 1.1rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--color-primary);
+      color: #FFF8DC;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--color-primary-lip);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.15s ease;
+    }
+    .sig-add-btn:hover {
+      background: var(--color-primary-hover);
+      transform: translateY(-1px);
+    }
+    .sig-add-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--color-primary-lip);
+    }
+
+    /* Floating Order Tray Button (Mobile-First) */
+    .tray-fab {
+      position: fixed;
+      right: 0.9rem;
+      bottom: calc(0.9rem + env(safe-area-inset-bottom, 0px));
+      z-index: 950;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.68rem 1.05rem;
+      min-height: 44px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 248, 220, 0.35);
+      background: var(--color-nav-footer);
+      color: #FFF8DC;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(38, 22, 19, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    @media (min-width: 768px) {
+      .tray-fab {
+        right: 1.5rem;
+        bottom: 1.5rem;
+        gap: 0.65rem;
+        padding: 0.85rem 1.3rem;
+        font-size: 0.95rem;
+      }
+    }
+    .tray-fab:hover {
+      transform: translateY(-2px);
+      background: var(--color-primary);
+    }
+    .tray-badge {
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #FFF8DC;
+      color: var(--color-nav-footer);
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Slide-In Order Drawer */
+    .tray-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 22, 19, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1980;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .tray-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .tray-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      height: 100dvh;
+      width: min(410px, 94vw);
+      background: #FFFDF5;
+      z-index: 2000;
+      box-shadow: -16px 0 44px rgba(38, 22, 19, 0.28);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tray-drawer.open {
+      transform: translateX(0);
+    }
+    .tray-header {
+      padding: 1.25rem 1.5rem;
+      background: var(--color-nav-footer);
+      color: #FFF8DC;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tray-header h3 {
+      color: #FFF8DC;
+      font-size: 1.25rem;
+    }
+    .tray-close {
+      background: rgba(255, 248, 220, 0.14);
+      border: 1px solid rgba(255, 248, 220, 0.3);
+      color: #FFF8DC;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .tray-items {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .tray-empty {
+      text-align: center;
+      color: var(--color-text-muted);
+      padding: 2.5rem 1rem;
+      font-size: 0.95rem;
+    }
+    .tray-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+    }
+    .tray-item-info strong {
+      display: block;
+      color: var(--color-nav-footer);
+      font-size: 0.96rem;
+    }
+    .tray-item-info span {
+      color: var(--color-primary);
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+    .tray-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .tray-qty button {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      color: var(--color-nav-footer);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tray-qty span {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+    .tray-footer {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--color-border);
+      background: #FFF8DC;
+    }
+    .tray-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.95rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--color-nav-footer);
+    }
+    .tray-confirm-btn {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 12px;
+      border: none;
+      background: var(--color-primary);
+      color: #FFF8DC;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+    }
+    .tray-confirm-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .tray-status {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #2E7D32;
+      text-align: center;
+    }
+
+    /* 10. Rounded-Top Savoy-Inspired Footer + Pill Subscribe (Mobile-First) */
+    .cb-footer-savoy {
+      background: var(--color-nav-footer);
+      color: #FFF8DC;
+      border-radius: 24px 24px 0 0;
+      padding: 2.5rem 0 4.75rem;
+      margin-top: auto;
+    }
+    .cb-footer-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: start;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(255, 248, 220, 0.14);
+    }
+    .cb-newsletter-form {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 248, 220, 0.1);
+      border: 1.5px solid rgba(212, 163, 115, 0.45);
+      border-radius: 999px;
+      padding: 0.3rem 0.3rem 0.3rem 1rem;
+      margin-top: 0.85rem;
+    }
+    .cb-newsletter-form input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: #FFF8DC;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      min-width: 0;
+    }
+    .cb-newsletter-form input::placeholder {
+      color: rgba(255, 248, 220, 0.65);
+      font-size: 0.88rem;
+    }
+    .cb-newsletter-form button {
+      padding: 0.55rem 1.1rem;
+      min-height: 38px;
+      border-radius: 999px;
+      border: 0;
+      background: #8B4513;
+      color: #FFF8DC;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .cb-newsletter-msg {
+      margin-top: 0.5rem;
+      font-size: 0.82rem;
+      color: #D4A373;
+      min-height: 1.1em;
+    }
+    @media (min-width: 640px) {
+      .cb-footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      .cb-footer-newsletter {
+        grid-column: span 2;
+      }
+    }
+    @media (min-width: 901px) {
+      .cb-footer-savoy {
+        border-radius: 36px 36px 0 0;
+        padding: 3.5rem 0 2rem;
+      }
+      .cb-footer-top {
+        grid-template-columns: 1.2fr 1fr 1.2fr;
+        gap: 2.5rem;
+        padding-bottom: 2.2rem;
+      }
+      .cb-footer-newsletter {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cream Curtain Preloader & Page Transition -->
+  <div id="cb-curtain" class="cb-curtain" aria-hidden="true">
+    <div class="cb-curtain-mark">
+      <img src="images/cb-monogram.png" alt="CB Monogram">
+    </div>
+    <img src="images/coffeebilash-wordmark-dark.png" alt="CoffeeBilash" class="cb-curtain-wordmark">
+  </div>
+
+  <!-- Right-Edge Vertical Scroll Progress Bar -->
+  <div class="cb-scroll-progress" aria-hidden="true">
+    <div id="cb-progress-bar" class="cb-scroll-progress-bar"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="header-top">
+      <div class="container header-top-inner">
+        <a href="index.html" class="brand-logo logo" aria-label="CoffeeBilash Home">
+          <img src="images/cb-monogram.png" alt="CB" class="brand-logo-monogram">
+          <img src="images/coffeebilash-wordmark.png" alt="CoffeeBilash" class="brand-logo-wordmark">
+        </a>
+
+        <div class="header-actions">
+          <div class="header-lang-toggle" id="cb-lang-toggle" role="group" aria-label="Language Switcher">
+            <button type="button" class="header-lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="header-lang-btn" data-lang="bn">BN</button>
+          </div>
+
+          <a href="contact.html" id="cb-header-contact-btn" class="header-action-btn" aria-label="Contact">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span class="header-action-label">Contact</span>
+          </a>
+
+          <div class="header-about-wrap">
+            <a href="about.html" id="cb-header-about-btn" class="header-action-btn" aria-label="About">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+              <span class="header-action-label">About</span>
+            </a>
+          </div>
+
+          <button type="button" id="cb-account-btn" class="header-action-btn header-action-btn--primary" aria-label="Sign Up">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="8.5" cy="7" r="4"/>
+              <line x1="20" y1="8" x2="20" y2="14"/>
+              <line x1="23" y1="11" x2="17" y2="11"/>
+            </svg>
+            <span class="header-action-label">Sign Up</span>
+          </button>
+
+          <button class="hamburger" id="hamburger-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="header-nav-bar" aria-label="Primary Navigation">
+      <div class="container header-nav-list">
+        <a href="index.html" class="active" aria-current="page">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="menu.html">Menu</a>
+        <a href="index.html#special-offers">Special Offer</a>
+        <a href="about.html" class="mobile-only-nav-link">About</a>
+        <a href="about.html#our-story" class="mobile-only-nav-link">Our Story</a>
+        <a href="branches.html" class="mobile-only-nav-link">Our Branches</a>
+        <a href="contact.html" class="mobile-only-nav-link">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section: Crystal-Clear Sequential Promo Videos (No Text Overlay) -->
+    <section class="hero-savoy" id="hero-section">
+      <div class="hero-video-stage" id="hero-video-stage" aria-hidden="true">
+        <video class="hero-video-reel is-active" data-reel="0" autoplay muted playsinline preload="auto" poster="videos/promo-espresso-poster.jpg">
+          <source src="videos/promo-espresso.mp4" type="video/mp4">
+        </video>
+        <video class="hero-video-reel" data-reel="1" muted playsinline preload="metadata">
+          <source src="videos/promo-latte-art.mp4" type="video/mp4">
+        </video>
+        <video class="hero-video-reel" data-reel="2" muted playsinline preload="metadata">
+          <source src="videos/promo-pourover.mp4" type="video/mp4">
+        </video>
+        <video class="hero-video-reel" data-reel="3" muted playsinline preload="metadata">
+          <source src="videos/promo-french-press.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-cinema-flare" id="hero-cinema-flare" aria-hidden="true"></div>
+      <div class="hero-bottom-feather" aria-hidden="true"></div>
+    </section>
+
+    <!-- 2. Rotating Text Ring Showcase ("Every Cup Brewed With...") -->
+    <section class="cb-ring-section">
+      <svg class="cb-corner-leaf tl" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M20 180 C40 90, 110 40, 180 20"/>
+        <path d="M60 120 C50 85, 80 60, 115 70 C105 100, 85 118, 60 120 Z"/>
+        <path d="M105 80 C95 45, 130 25, 160 35 C148 65, 130 78, 105 80 Z"/>
+      </svg>
+      <svg class="cb-corner-leaf br" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M20 180 C40 90, 110 40, 180 20"/>
+        <path d="M60 120 C50 85, 80 60, 115 70 C105 100, 85 118, 60 120 Z"/>
+        <path d="M105 80 C95 45, 130 25, 160 35 C148 65, 130 78, 105 80 Z"/>
+      </svg>
+
+      <div class="container">
+        <span class="cb-chapter-kicker">Our Craft Philosophy</span>
+        <h2>What&rsquo;s in<br><span class="cb-kinetic-brand" id="cb-kinetic-brand">CoffeeBilash</span></h2>
+
+        <div class="cb-ring-wrap" id="cb-ring-wrap">
+          <div class="cb-ring-cup-stage" id="cb-ring-cup-stage">
+            <div class="cb-cup-idle">
+              <div class="cb-cup-steam" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <img src="images/craft-floating-cup.png" alt="Artisanal Latte Cup at CoffeeBilash" class="cb-floating-cup" decoding="async">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cb-ring-bottom-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" focusable="false">
+          <path fill="#FFF8DC" d="M0,0 L1440,0 L1440,34 C1210,148 970,156 690,72 C425,-8 215,18 0,92 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. GSAP ScrollTrigger Pinned Storytelling Spotlight -->
+    <section class="cb-spotlight" id="spotlight">
+      <div class="cb-spotlight-backdrop" aria-hidden="true">
+        <div class="cb-spotlight-bg is-first" data-bg="0">
+          <img src="images/spotlight-bg-espresso.jpg" alt="Sunlit Dhaka Garden Cafe Espresso Scenery" decoding="async">
+        </div>
+        <div class="cb-spotlight-bg" data-bg="1">
+          <img src="images/spotlight-bg-bakery.jpg" alt="Morning Dhaka Artisan Bakery Window Scenery" decoding="async">
+        </div>
+        <div class="cb-spotlight-bg" data-bg="2">
+          <img src="images/spotlight-bg-coldbrew.jpg" alt="Lush Dhaka Courtyard Cold Brew Coffee Bar Scenery" decoding="async">
+        </div>
+        <div class="cb-spotlight-scrim"></div>
+      </div>
+
+      <div class="container">
+        <div class="cb-spotlight-grid">
+          <div class="cb-spotlight-left">
+            <div class="cb-spotlight-copy">
+              <div class="cb-chapter-panel is-first" data-panel="0">
+                <div class="cb-panel-bg" aria-hidden="true">
+                  <img src="images/spotlight-bg-espresso.jpg" alt="" decoding="async">
+                </div>
+                <div class="cb-chapter-content">
+                  <h2>Velvet Espresso, Perfected.</h2>
+                  <a href="#signature-menu" class="cb-pill-cta" data-jump-filter="drinks">
+                    <span>Taste Espresso</span>
+                    <span class="cb-pill-cta-badge" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="cb-chapter-panel" data-panel="1">
+                <div class="cb-panel-bg" aria-hidden="true">
+                  <img src="images/spotlight-bg-bakery.jpg" alt="" decoding="async">
+                </div>
+                <div class="cb-chapter-content">
+                  <h2>Golden Flaky Croissants.</h2>
+                  <a href="#signature-menu" class="cb-pill-cta" data-jump-filter="pastries">
+                    <span>Explore Bakery</span>
+                    <span class="cb-pill-cta-badge" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="cb-chapter-panel" data-panel="2">
+                <div class="cb-panel-bg" aria-hidden="true">
+                  <img src="images/spotlight-bg-coldbrew.jpg" alt="" decoding="async">
+                </div>
+                <div class="cb-chapter-content">
+                  <h2>Slow-Steeped Cold Brew.</h2>
+                  <a href="#signature-menu" class="cb-pill-cta" data-jump-filter="drinks">
+                    <span>Cool Down</span>
+                    <span class="cb-pill-cta-badge" aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cb-ring-bottom-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" focusable="false">
+          <path fill="#FFF8DC" d="M0,0 L1440,0 L1440,34 C1210,148 970,156 690,72 C425,-8 215,18 0,92 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 4. Bento Category Grid ("Happiness in Every Sip") -->
+    <section class="cb-bento-section" id="special-offers">
+      <div class="cb-wave-transition" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" focusable="false">
+          <path fill="#FFFDF5" d="M0,122 C310,168 560,18 920,18 C1180,18 1320,68 1440,42 L1440,160 L0,160 Z"></path>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="section-header">
+          <span class="cb-chapter-kicker">Limited-Time Special Offers</span>
+          <h2>Freshly Brewed Deals &amp; Combos</h2>
+          <p>Handpicked CoffeeBilash favorites at exclusive discounts before the timer runs out.</p>
+          <div class="cb-offer-countdown" id="cb-offer-countdown" aria-live="polite">
+            <span class="cb-offer-timer-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span id="cb-offer-timer-text">Offer Ends In</span>
+            </span>
+            <div class="cb-offer-timer-digits">
+              <span class="cb-offer-timer-box"><span id="cb-cd-hours">14</span><small>H</small></span>
+              <span>:</span>
+              <span class="cb-offer-timer-box"><span id="cb-cd-mins">35</span><small>M</small></span>
+              <span>:</span>
+              <span class="cb-offer-timer-box"><span id="cb-cd-secs">40</span><small>S</small></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cb-bento-grid">
+          <div class="cb-bento-card cb-bento-1" data-jump-filter="drinks">
+            <img src="images/spotlight-velvet-espresso.jpg" alt="Salted Caramel Velvet Latte" loading="lazy" decoding="async">
+            <div class="cb-bento-scrim"></div>
+            <span class="cb-offer-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <line x1="7" y1="7" x2="7.01" y2="7"/>
+              </svg>
+              <span>40% OFF</span>
+            </span>
+            <span class="cb-bento-plus" aria-hidden="true">+</span>
+            <div class="cb-bento-content">
+              <h3>Salted Caramel Velvet Latte</h3>
+              <span>Rich single-origin espresso with caramelized cream</span>
+              <div class="cb-offer-price-row">
+                <strong class="cb-offer-now">&#2547;210</strong>
+                <span class="cb-offer-old">&#2547;350</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cb-bento-card cb-bento-2" data-jump-filter="drinks">
+            <img src="images/spotlight-slow-cold-brew.jpg" alt="18-Hour Nitro Cold Brew" loading="lazy" decoding="async">
+            <div class="cb-bento-scrim"></div>
+            <span class="cb-offer-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <line x1="7" y1="7" x2="7.01" y2="7"/>
+              </svg>
+              <span>25% OFF</span>
+            </span>
+            <span class="cb-bento-plus" aria-hidden="true">+</span>
+            <div class="cb-bento-content">
+              <h3>18-Hour Nitro Cold Brew</h3>
+              <span>Slow-steeped over crystal ice with velvety crema</span>
+              <div class="cb-offer-price-row">
+                <strong class="cb-offer-now">&#2547;240</strong>
+                <span class="cb-offer-old">&#2547;320</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cb-bento-card cb-bento-3" data-jump-filter="pastries">
+            <img src="images/spotlight-butter-croissant.jpg" alt="Butter Croissant & Cappuccino Duo" loading="lazy" decoding="async">
+            <div class="cb-bento-scrim"></div>
+            <span class="cb-offer-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <line x1="7" y1="7" x2="7.01" y2="7"/>
+              </svg>
+              <span>30% OFF</span>
+            </span>
+            <span class="cb-bento-plus" aria-hidden="true">+</span>
+            <div class="cb-bento-content">
+              <h3>Croissant &amp; Cappuccino Duo</h3>
+              <span>Flaky golden butter croissant paired with hot espresso</span>
+              <div class="cb-offer-price-row">
+                <strong class="cb-offer-now">&#2547;315</strong>
+                <span class="cb-offer-old">&#2547;450</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cb-bento-card cb-bento-4" data-jump-filter="pastries">
+            <img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=900&q=85" alt="Warm Blueberry Muffin & Roll Box" loading="lazy" decoding="async">
+            <div class="cb-bento-scrim"></div>
+            <span class="cb-offer-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <line x1="7" y1="7" x2="7.01" y2="7"/>
+              </svg>
+              <span>20% OFF</span>
+            </span>
+            <span class="cb-bento-plus" aria-hidden="true">+</span>
+            <div class="cb-bento-content">
+              <h3>Blueberry Muffin &amp; Roll Box</h3>
+              <span>Warm cinnamon glaze &amp; wild blueberry bakery pair</span>
+              <div class="cb-offer-price-row">
+                <strong class="cb-offer-now">&#2547;280</strong>
+                <span class="cb-offer-old">&#2547;350</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cb-bento-card cb-bento-5" data-jump-filter="all">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" alt="CoffeeBilash Grand Morning Platter" loading="lazy" decoding="async">
+            <div class="cb-bento-scrim"></div>
+            <span class="cb-offer-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <line x1="7" y1="7" x2="7.01" y2="7"/>
+              </svg>
+              <span>35% OFF</span>
+            </span>
+            <span class="cb-bento-plus" aria-hidden="true">+</span>
+            <div class="cb-bento-content">
+              <h3>Grand Morning Tasting Platter</h3>
+              <span>Two signature lattes with assorted artisan pastries</span>
+              <div class="cb-offer-price-row">
+                <strong class="cb-offer-now">&#2547;520</strong>
+                <span class="cb-offer-old">&#2547;800</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cb-ring-bottom-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" focusable="false">
+          <path fill="#FFF8DC" d="M0,0 L1440,0 L1440,34 C1210,148 970,156 690,72 C425,-8 215,18 0,92 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 5. Multi-Depth Parallax Ingredients Section ("What's in Our Brew?") -->
+    <section class="cb-parallax-section" id="ingredients-parallax">
+      <!-- Floating Coffee Beans (Sharp Foreground + Blurred Background) -->
+      <svg class="cb-float-item cb-float-bean" data-speed="-75" style="top:14%; left:9%;" viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="32" cy="32" rx="20" ry="26" transform="rotate(-25 32 32)" fill="#4E2A1E"/>
+        <path d="M22 14 C32 26, 30 38, 42 50" stroke="#D4A373" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <svg class="cb-float-item cb-float-bean cb-float-blur" data-speed="55" style="top:20%; right:11%; width:46px;" viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="32" cy="32" rx="20" ry="26" transform="rotate(20 32 32)" fill="#6E360E"/>
+        <path d="M22 14 C32 26, 30 38, 42 50" stroke="#FFF8DC" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <svg class="cb-float-item cb-float-bean" data-speed="-95" style="bottom:16%; right:14%; width:64px;" viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="32" cy="32" rx="20" ry="26" transform="rotate(35 32 32)" fill="#3E2723"/>
+        <path d="M22 14 C32 26, 30 38, 42 50" stroke="#D4A373" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <svg class="cb-float-item cb-float-bean cb-float-blur" data-speed="65" style="bottom:18%; left:14%; width:50px;" viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="32" cy="32" rx="20" ry="26" transform="rotate(-40 32 32)" fill="#8B4513"/>
+        <path d="M22 14 C32 26, 30 38, 42 50" stroke="#FFF8DC" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+
+      <div class="container cb-parallax-title">
+        <span class="cb-chapter-kicker">What's in Your Cup?</span>
+        <h2>100% Single-Origin &amp; Scratch-Baked Goodness</h2>
+        <p>No artificial syrups, no shortcuts—just ethically sourced Arabica beans, Madagascar vanilla, Ceylon cinnamon, and cultured French butter.</p>
+        <a href="about.html" class="cb-pill-cta">
+          <span>Know Our Story</span>
+          <span class="cb-pill-cta-badge" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. 3D Signature Menu Favorites + Order Tray -->
+    <section class="sig-section" id="signature-menu">
+      <div class="container">
+        <div class="section-header">
+          <h2>Signature Favorites</h2>
+          <p>Handcrafted espresso and warm oven-fresh pastries—filter by craving and add to your Order Tray.</p>
+        </div>
+
+        <div class="sig-filter-bar" role="tablist" aria-label="Menu Categories">
+          <button type="button" class="sig-filter-btn active" data-filter="all">All</button>
+          <button type="button" class="sig-filter-btn" data-filter="drinks">&#9749; Drinks</button>
+          <button type="button" class="sig-filter-btn" data-filter="pastries">&#129360; Pastries</button>
+        </div>
+
+        <div class="sig-grid">
+          <article class="sig-card tilt-card" data-tilt data-category="drinks">
+            <div class="sig-img-wrap">
+              <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Latte" loading="lazy" decoding="async">
+              <span class="sig-cat-pill">Drinks</span>
+            </div>
+            <div class="sig-body">
+              <div class="sig-top-row">
+                <h3>Latte</h3>
+                <span class="sig-price">$4.50</span>
+              </div>
+              <p class="sig-desc">Smooth double-shot espresso folded with velvety micro-foamed milk and delicate latte art.</p>
+              <button type="button" class="sig-add-btn" data-id="latte" data-name="Latte" data-price="4.50">+ Add to Tray</button>
+            </div>
+          </article>
+
+          <article class="sig-card tilt-card" data-tilt data-category="pastries">
+            <div class="sig-img-wrap">
+              <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Croissant" loading="lazy" decoding="async">
+              <span class="sig-cat-pill">Pastries</span>
+            </div>
+            <div class="sig-body">
+              <div class="sig-top-row">
+                <h3>Croissant</h3>
+                <span class="sig-price">$3.00</span>
+              </div>
+              <p class="sig-desc">Crisp golden French butter pastry with 27 delicate flaky layers baked fresh at 6am.</p>
+              <button type="button" class="sig-add-btn" data-id="croissant" data-name="Croissant" data-price="3.00">+ Add to Tray</button>
+            </div>
+          </article>
+
+          <article class="sig-card tilt-card" data-tilt data-category="drinks">
+            <div class="sig-img-wrap">
+              <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80" alt="Iced Coffee" loading="lazy" decoding="async">
+              <span class="sig-cat-pill">Drinks</span>
+            </div>
+            <div class="sig-body">
+              <div class="sig-top-row">
+                <h3>Iced Coffee</h3>
+                <span class="sig-price">$3.50</span>
+              </div>
+              <p class="sig-desc">18-hour slow-steeped cold brew over crystal ice with a crisp, naturally sweet finish.</p>
+              <button type="button" class="sig-add-btn" data-id="iced-coffee" data-name="Iced Coffee" data-price="3.50">+ Add to Tray</button>
+            </div>
+          </article>
+
+          <article class="sig-card tilt-card" data-tilt data-category="pastries">
+            <div class="sig-img-wrap">
+              <img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=800&q=80" alt="Blueberry Muffin" loading="lazy" decoding="async">
+              <span class="sig-cat-pill">Pastries</span>
+            </div>
+            <div class="sig-body">
+              <div class="sig-top-row">
+                <h3>Blueberry Muffin</h3>
+                <span class="sig-price">$3.50</span>
+              </div>
+              <p class="sig-desc">Tender vanilla crumb bursting with wild blueberries and topped with crunchy cinnamon streusel.</p>
+              <button type="button" class="sig-add-btn" data-id="blueberry-muffin" data-name="Blueberry Muffin" data-price="3.50">+ Add to Tray</button>
+            </div>
+          </article>
+
+          <article class="sig-card tilt-card" data-tilt data-category="drinks">
+            <div class="sig-img-wrap">
+              <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80" alt="Cappuccino" loading="lazy" decoding="async">
+              <span class="sig-cat-pill">Drinks</span>
+            </div>
+            <div class="sig-body">
+              <div class="sig-top-row">
+                <h3>Cappuccino</h3>
+                <span class="sig-price">$4.00</span>
+              </div>
+              <p class="sig-desc">Rich espresso crowned with a thick, cloud-like layer of steamed milk foam and cocoa dust.</p>
+              <button type="button" class="sig-add-btn" data-id="cappuccino" data-name="Cappuccino" data-price="4.00">+ Add to Tray</button>
+            </div>
+          </article>
+
+          <article class="sig-card tilt-card" data-tilt data-category="pastries">
+            <div class="sig-img-wrap">
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="Cinnamon Roll" loading="lazy" decoding="async">
+              <span class="sig-cat-pill">Pastries</span>
+            </div>
+            <div class="sig-body">
+              <div class="sig-top-row">
+                <h3>Cinnamon Roll</h3>
+                <span class="sig-price">$4.00</span>
+              </div>
+              <p class="sig-desc">Warm brioche spiral swirled with Ceylon cinnamon sugar and smooth cream cheese glaze.</p>
+              <button type="button" class="sig-add-btn" data-id="cinnamon-roll" data-name="Cinnamon Roll" data-price="4.00">+ Add to Tray</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Order Tray Button -->
+  <button type="button" id="tray-fab" class="tray-fab" aria-label="Open Order Tray">
+    <span>Order Tray</span>
+    <span id="tray-badge" class="tray-badge">0</span>
+  </button>
+
+  <!-- Slide-In Side Order Drawer -->
+  <div id="tray-backdrop" class="tray-backdrop"></div>
+  <aside id="order-drawer" class="tray-drawer" data-lenis-prevent aria-label="Your Order Tray" aria-hidden="true">
+    <div class="tray-header">
+      <div style="display:flex; align-items:center; gap:0.6rem;">
+        <img src="images/cb-monogram.png" alt="" style="height:26px; width:auto;">
+        <h3>Your Order Tray</h3>
+      </div>
+      <button type="button" id="tray-close" class="tray-close" aria-label="Close Order Tray">&times;</button>
+    </div>
+    <div id="tray-items" class="tray-items" data-lenis-prevent></div>
+    <div class="tray-footer">
+      <div class="tray-total-row">
+        <span>Total</span>
+        <span id="tray-total">$0.00</span>
+      </div>
+      <button type="button" id="tray-confirm" class="tray-confirm-btn" disabled>Confirm Pickup Order</button>
+      <p id="tray-status" class="tray-status" role="status" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <!-- Rounded-Top Savoy-Inspired Footer -->
+  <footer class="cb-footer-savoy">
+    <div class="container">
+      <div class="cb-footer-top">
+        <div>
+          <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:1rem;">
+            <img src="images/cb-monogram.png" alt="CB Monogram" style="height:62px; width:auto;">
+            <img src="images/coffeebilash-wordmark.png" alt="CoffeeBilash" style="height:52px; width:auto;">
+          </div>
+          <p style="color:rgba(255,248,220,0.8); font-size:0.92rem; max-width:300px;">Small-batch roasted coffee &amp; scratch-baked pastries in the heart of our neighborhood.</p>
+        </div>
+        <div>
+          <h4 style="color:#D4A373; font-size:0.9rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.8rem;">Explore</h4>
+          <div class="footer-links" style="display:flex; flex-wrap:wrap; gap:0.7rem 1.2rem;">
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="menu.html">Menu</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+          </div>
+        </div>
+        <div class="cb-footer-newsletter">
+          <h4 style="color:#D4A373; font-size:0.9rem; text-transform:uppercase; letter-spacing:0.08em;">Fresh Brew Alerts</h4>
+          <form class="cb-newsletter-form" id="cb-newsletter-form">
+            <input type="email" id="cb-newsletter-email" placeholder="Subscribe for fresh brew alerts" required aria-label="Email address">
+            <button type="submit">Join</button>
+          </form>
+          <p class="cb-newsletter-msg" id="cb-newsletter-msg" role="status"></p>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding:1.4rem 0 3.6rem;">
+        <p class="footer-copy" style="font-size:0.86rem; color:rgba(255,248,220,0.72); margin:0;">&copy; 2026 CoffeeBilash. All rights reserved.</p>
+        <div class="social-links">
+        <a href="https://www.facebook.com/share/1KoNDwNBEK/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" fill="#1877F2"/>
+            <path fill="#FFFFFF" d="M15.12 12.9h-2.1v7.5h-3.12v-7.5H8.4v-2.64h1.5V8.55c0-1.24.59-3.18 3.18-3.18l2.33.01v2.56h-1.69c-.28 0-.67.14-.67.73v1.59h2.4l-.33 2.64z"/>
+          </svg>
+          <span>Facebook</span>
+        </a>
+        <a href="https://wa.me/8801963118484" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="11" fill="#25D366"/>
+            <path fill="#FFFFFF" d="M16.95 14.37c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27 0 1.34.98 2.63 1.11 2.81.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.55.57.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.32z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="cb-ig-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#F58529"/>
+                <stop offset="35%" stop-color="#DD2A7B"/>
+                <stop offset="70%" stop-color="#8134AF"/>
+                <stop offset="100%" stop-color="#515BD4"/>
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="21" height="21" rx="5.5" fill="url(#cb-ig-grad)"/>
+            <rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+            <circle cx="12" cy="12" r="3.1" fill="none" stroke="#FFFFFF" stroke-width="1.7"/>
+            <circle cx="16.1" cy="7.9" r="1.05" fill="#FFFFFF"/>
+          </svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Libraries: Lenis, GSAP + ScrollTrigger -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    (function () {
+      // 1. Cream Curtain Preloader Exit (with slow-network timeout fallback)
+      const curtain = document.getElementById('cb-curtain');
+      let curtainHidden = false;
+      function hideCurtain() {
+        if (!curtain || curtainHidden) return;
+        curtainHidden = true;
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (window.gsap && !prefersReducedMotion) {
+          const mark = curtain.querySelector('.cb-curtain-mark');
+          const markImg = curtain.querySelector('.cb-curtain-mark img');
+          const tl = gsap.timeline({
+            onComplete: () => { curtain.style.display = 'none'; }
+          });
+          if (mark) {
+            const currentMarkTransform = getComputedStyle(mark).transform;
+            mark.style.animation = 'none';
+            if (currentMarkTransform && currentMarkTransform !== 'none') {
+              gsap.set(mark, { transform: currentMarkTransform });
+            }
+            tl.to(mark,
+              { scale: 1, duration: 0.4, ease: 'power2.out' },
+              0
+            );
+          }
+          if (markImg) {
+            tl.fromTo(markImg,
+              { rotation: -360, transformOrigin: '50% 50%' },
+              { rotation: 0, duration: 0.85, ease: 'power3.out' },
+              0
+            );
+          }
+          tl.to(curtain, {
+            yPercent: -100,
+            duration: 0.65,
+            ease: 'power3.inOut'
+          }, '+=0.2');
+        } else {
+          curtain.style.display = 'none';
+        }
+      }
+      if (document.readyState === 'complete') hideCurtain();
+      else {
+        window.addEventListener('load', hideCurtain);
+        setTimeout(hideCurtain, 1600);
+      }
+
+      // 2. Lenis Smooth Scroll + GSAP ScrollTrigger Sync
+      let lenis = null;
+      if (window.Lenis) {
+        lenis = new Lenis({
+          duration: 0.65,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 1.15
+        });
+        if (window.ScrollTrigger) {
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
+          requestAnimationFrame(raf);
+        }
+      }
+
+      // 3. Sequential Cross-Dissolve Promo Video Reel Carousel (Text-Free Cinema)
+      (function initHeroVideoCarousel() {
+        const heroSec = document.getElementById('hero-section');
+        const flare = document.getElementById('hero-cinema-flare');
+        const reels = Array.from(document.querySelectorAll('.hero-video-reel'));
+        const btns = Array.from(document.querySelectorAll('.hero-reel-btn'));
+        const fills = btns.map((b) => b.querySelector('.hero-reel-fill'));
+        if (reels.length === 0) return;
+
+        let currentIdx = 0;
+        let reelStartTs = performance.now();
+        let fallbackTimer = null;
+        const DEFAULT_CLIP_MS = 5200;
+
+        setTimeout(() => heroSec?.classList.add('is-revealed'), 120);
+
+        function triggerFlareSweep() {
+          if (!flare || !window.gsap) return;
+          gsap.fromTo(
+            flare,
+            { xPercent: -45, opacity: 0 },
+            {
+              xPercent: 65,
+              opacity: 1,
+              duration: 1.05,
+              ease: 'power2.inOut',
+              onComplete: () => gsap.to(flare, { opacity: 0, duration: 0.35 })
+            }
+          );
+        }
+
+        function activateReel(nextIdx, withFlare) {
+          const targetIdx = ((nextIdx % reels.length) + reels.length) % reels.length;
+          if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+
+          if (withFlare) triggerFlareSweep();
+
+          reels.forEach((v, i) => {
+            const isTarget = i === targetIdx;
+            v.classList.toggle('is-active', isTarget);
+            if (isTarget) {
+              try {
+                v.currentTime = 0;
+                const playPromise = v.play();
+                if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+              } catch {}
+            } else {
+              setTimeout(() => {
+                if (!v.classList.contains('is-active')) {
+                  try { v.pause(); } catch {}
+                }
+              }, 1150);
+            }
+          });
+
+          const upcoming = reels[(targetIdx + 1) % reels.length];
+          if (upcoming && upcoming.preload !== 'auto') {
+            upcoming.preload = 'auto';
+          }
+
+          btns.forEach((b, i) => {
+            const active = i === targetIdx;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', String(active));
+            if (fills[i] && !active) {
+              fills[i].style.transform = i < targetIdx ? 'scaleX(1)' : 'scaleX(0)';
+            }
+          });
+
+          currentIdx = targetIdx;
+          reelStartTs = performance.now();
+
+          const activeVideo = reels[targetIdx];
+          const durMs = (activeVideo && isFinite(activeVideo.duration) && activeVideo.duration > 1.5)
+            ? activeVideo.duration * 1000
+            : DEFAULT_CLIP_MS;
+          fallbackTimer = setTimeout(() => activateReel(currentIdx + 1, true), durMs + 150);
+        }
+
+        reels.forEach((v, i) => {
+          v.addEventListener('ended', () => {
+            if (i === currentIdx) activateReel(currentIdx + 1, true);
+          });
+        });
+
+        btns.forEach((btn, i) => {
+          btn.addEventListener('click', () => activateReel(i, true));
+        });
+
+        function tickProgress(now) {
+          const activeVideo = reels[currentIdx];
+          const activeFill = fills[currentIdx];
+          if (activeFill && (window.scrollY || 0) < window.innerHeight * 1.3) {
+            let ratio = 0;
+            if (activeVideo && isFinite(activeVideo.duration) && activeVideo.duration > 0 && !activeVideo.paused) {
+              ratio = Math.min(1, Math.max(0, activeVideo.currentTime / activeVideo.duration));
+            } else {
+              ratio = Math.min(1, Math.max(0, (now - reelStartTs) / DEFAULT_CLIP_MS));
+            }
+            activeFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+          }
+          requestAnimationFrame(tickProgress);
+        }
+
+        activateReel(0, false);
+        requestAnimationFrame(tickProgress);
+      })();
+
+      // 4. GSAP ScrollTrigger Animations (Progress Bar, Pinned Spotlight, Parallax)
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Right-edge progress bar
+        gsap.to('#cb-progress-bar', {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true }
+        });
+
+        // Coffee Cup Floats Upward on Scroll
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const ringWrap = document.getElementById('cb-ring-wrap');
+        const cupStage = document.getElementById('cb-ring-cup-stage');
+        if (!prefersReduced && ringWrap && cupStage) {
+          const cupMm = gsap.matchMedia();
+          const buildCupFloat = (liftY, targetScale, targetRot) => {
+            gsap.to(cupStage, {
+              y: liftY,
+              scale: targetScale,
+              rotation: targetRot,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: ringWrap,
+                start: 'top 68%',
+                end: 'bottom 15%',
+                scrub: 0.4
+              }
+            });
+          };
+          cupMm.add('(min-width: 768px)', () => buildCupFloat(-90, 1.12, -5));
+          cupMm.add('(max-width: 767px)', () => buildCupFloat(-55, 1.07, -3));
+        }
+
+        // Kinetic Typography Loop for CoffeeBilash (Type-in & Left-to-Right Fade-out)
+        const kineticBrandEl = document.getElementById('cb-kinetic-brand');
+        if (kineticBrandEl && !prefersReduced) {
+          let ktTimeline = null;
+          function startKineticBrand(wordText) {
+            if (ktTimeline) ktTimeline.kill();
+            const segmenter = (typeof Intl !== 'undefined' && Intl.Segmenter)
+              ? new Intl.Segmenter(document.documentElement.lang || 'en', { granularity: 'grapheme' })
+              : null;
+            const graphemes = segmenter
+              ? Array.from(segmenter.segment(wordText), (s) => s.segment)
+              : Array.from(wordText);
+            kineticBrandEl.innerHTML = graphemes
+              .map((ch) => `<span class="cb-kt-char">${ch === ' ' ? '&nbsp;' : ch}</span>`)
+              .join('');
+            const chars = kineticBrandEl.querySelectorAll('.cb-kt-char');
+            if (!chars.length) return;
+            gsap.set(chars, { opacity: 0, y: 18, scale: 0.82 });
+            ktTimeline = gsap.timeline({ repeat: -1, repeatDelay: 0.25 });
+            ktTimeline
+              .to(chars, {
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.34,
+                stagger: { each: 0.075, from: 'start' },
+                ease: 'back.out(1.7)'
+              })
+              .to({}, { duration: 1.4 })
+              .to(chars, {
+                opacity: 0,
+                y: -14,
+                scale: 0.86,
+                duration: 0.28,
+                stagger: { each: 0.06, from: 'start' },
+                ease: 'power2.in'
+              });
+          }
+          startKineticBrand(kineticBrandEl.textContent.trim() || 'CoffeeBilash');
+          const langObserver = new MutationObserver(() => {
+            const isBn = document.documentElement.lang === 'bn';
+            startKineticBrand(isBn ? 'কফিবিলাশ' : 'CoffeeBilash');
+          });
+          langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+        }
+
+        // Savoy-style Curtain Wave Lift from Ring Section into Spotlight
+        const ringBottomWaveSvg = document.querySelector('.cb-ring-bottom-wave svg');
+        const spotlightEl = document.getElementById('spotlight');
+        const spotlightBackdrop = document.querySelector('#spotlight .cb-spotlight-backdrop');
+        if (!prefersReduced && ringBottomWaveSvg && spotlightEl) {
+          gsap.fromTo(ringBottomWaveSvg,
+            { scaleY: 1.08, xPercent: -2.5 },
+            {
+              scaleY: 0.48,
+              xPercent: 2.5,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: spotlightEl,
+                start: 'top bottom',
+                end: 'top top',
+                scrub: true
+              }
+            }
+          );
+          if (spotlightBackdrop) {
+            gsap.fromTo(spotlightBackdrop,
+              { yPercent: -16 },
+              {
+                yPercent: 0,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: spotlightEl,
+                  start: 'top bottom',
+                  end: 'top top',
+                  scrub: true
+                }
+              }
+            );
+          }
+        }
+
+        // Parallax floating beans
+        document.querySelectorAll('.cb-float-item').forEach((el) => {
+          const speed = parseFloat(el.dataset.speed || '-60');
+          gsap.to(el, {
+            y: speed,
+            rotation: speed > 0 ? 22 : -22,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#ingredients-parallax',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.2
+            }
+          });
+        });
+
+        ScrollTrigger.config({ ignoreMobileResize: true });
+
+        // Desktop Pinned Storytelling Spotlight (Full-Bleed Scenic Backdrop Crossfade)
+        const mm = gsap.matchMedia();
+        mm.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
+          const spotlight = document.getElementById('spotlight');
+          const panels = Array.from(document.querySelectorAll('.cb-chapter-panel'));
+          const bgs = Array.from(document.querySelectorAll('.cb-spotlight-bg'));
+          if (!spotlight || panels.length < 3 || bgs.length < 3) return;
+
+          let activeIdx = 0;
+
+          function syncChapterUI(idx) {
+            if (idx === activeIdx) return;
+            activeIdx = idx;
+            panels.forEach((p, i) => {
+              p.style.pointerEvents = i === idx ? 'auto' : 'none';
+            });
+          }
+
+          gsap.set(panels[0], { opacity: 1, y: 0, pointerEvents: 'auto' });
+          gsap.set([panels[1], panels[2]], { opacity: 0, y: 18, pointerEvents: 'none' });
+          gsap.set(bgs[0], { opacity: 1, scale: 1 });
+          gsap.set([bgs[1], bgs[2]], { opacity: 0, scale: 1.06 });
+
+          const tl = gsap.timeline({
+            defaults: { ease: 'power1.inOut' },
+            scrollTrigger: {
+              trigger: spotlight,
+              start: 'top top',
+              end: () => '+=' + Math.round(Math.min(860, Math.max(620, window.innerHeight * 0.92))),
+              pin: true,
+              scrub: true,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const p = self.progress;
+                const idx = p < 0.22 ? 0 : p < 0.72 ? 1 : 2;
+                syncChapterUI(idx);
+              }
+            }
+          });
+
+          tl.to({}, { duration: 0.15 })
+            .to(panels[0], { opacity: 0, y: -16, duration: 0.29, ease: 'power2.in' }, 0.15)
+            .fromTo(panels[1], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.30, ease: 'power2.out' }, 0.44)
+            .to(bgs[0], { opacity: 0, scale: 1.03, duration: 0.45, ease: 'power1.inOut' }, 0.15)
+            .fromTo(bgs[1], { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.50, ease: 'power1.out' }, 0.30)
+            .to({}, { duration: 0.37 }, 0.78)
+            .to(panels[1], { opacity: 0, y: -16, duration: 0.29, ease: 'power2.in' }, 1.15)
+            .fromTo(panels[2], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.30, ease: 'power2.out' }, 1.44)
+            .to(bgs[1], { opacity: 0, scale: 1.03, duration: 0.45, ease: 'power1.inOut' }, 1.15)
+            .fromTo(bgs[2], { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 0.50, ease: 'power1.out' }, 1.30)
+            .to({}, { duration: 0.22 }, 1.78);
+
+          return () => {
+            panels.forEach((p) => { p.style.pointerEvents = ''; });
+            bgs.forEach((b) => { b.style.opacity = ''; b.style.transform = ''; });
+          };
+        });
+
+        mm.add('(min-width: 901px) and (prefers-reduced-motion: reduce)', () => {
+          const panels = Array.from(document.querySelectorAll('.cb-chapter-panel'));
+          const bgs = Array.from(document.querySelectorAll('.cb-spotlight-bg'));
+          panels.forEach((p, i) => {
+            gsap.set(p, { opacity: i === 0 ? 1 : 0, y: 0, pointerEvents: i === 0 ? 'auto' : 'none' });
+          });
+          bgs.forEach((b, i) => {
+            gsap.set(b, { opacity: i === 0 ? 1 : 0, scale: 1 });
+          });
+        });
+
+        // Savoy-style S-Wave Page Transition into Special Offers
+        const waveSvg = document.querySelector('#special-offers .cb-wave-transition svg');
+        const offersHeader = document.querySelector('#special-offers .section-header');
+        if (waveSvg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          gsap.fromTo(waveSvg,
+            { scaleY: 0.45, xPercent: -3 },
+            {
+              scaleY: 1.04,
+              xPercent: 2,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#special-offers',
+                start: 'top bottom',
+                end: 'top 35%',
+                scrub: 0.9
+              }
+            }
+          );
+          if (offersHeader) {
+            gsap.fromTo(offersHeader,
+              { opacity: 0, y: 34 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.7,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: '#special-offers',
+                  start: 'top 82%',
+                  once: true
+                }
+              }
+            );
+          }
+        }
+
+        window.addEventListener('load', () => ScrollTrigger.refresh());
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => ScrollTrigger.refresh());
+        }
+      }
+
+      // 5. Bento Grid -> Scroll to Menu & Filter + Live Special Offer Countdown
+      (function initOfferCountdown() {
+        const hoursEl = document.getElementById('cb-cd-hours');
+        const minsEl = document.getElementById('cb-cd-mins');
+        const secsEl = document.getElementById('cb-cd-secs');
+        if (!hoursEl || !minsEl || !secsEl) return;
+
+        const DURATION_MS = (14 * 3600 + 35 * 60 + 40) * 1000;
+        const STORAGE_KEY = 'coffeebilash_offer_end';
+        let endTime = 0;
+        try {
+          endTime = Number(localStorage.getItem(STORAGE_KEY) || 0);
+        } catch { endTime = 0; }
+
+        if (!endTime || endTime <= Date.now()) {
+          endTime = Date.now() + DURATION_MS;
+          try { localStorage.setItem(STORAGE_KEY, String(endTime)); } catch {}
+        }
+
+        function tick() {
+          let diff = endTime - Date.now();
+          if (diff <= 0) {
+            endTime = Date.now() + DURATION_MS;
+            diff = DURATION_MS;
+            try { localStorage.setItem(STORAGE_KEY, String(endTime)); } catch {}
+          }
+          const totalSec = Math.floor(diff / 1000);
+          const h = Math.floor(totalSec / 3600);
+          const m = Math.floor((totalSec % 3600) / 60);
+          const s = totalSec % 60;
+          hoursEl.textContent = String(h).padStart(2, '0');
+          minsEl.textContent = String(m).padStart(2, '0');
+          secsEl.textContent = String(s).padStart(2, '0');
+        }
+        tick();
+        setInterval(tick, 1000);
+      })();
+
+      const filterBtns = document.querySelectorAll('.sig-filter-btn');
+      const cards = document.querySelectorAll('.sig-card');
+      function applyFilter(filter) {
+        filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.filter === filter));
+        cards.forEach((card) => {
+          card.hidden = !(filter === 'all' || card.dataset.category === filter);
+        });
+      }
+      filterBtns.forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+
+      document.querySelectorAll('[data-jump-filter]').forEach((bento) => {
+        bento.addEventListener('click', (e) => {
+          e.preventDefault();
+          applyFilter(bento.dataset.jumpFilter);
+          const target = document.getElementById('signature-menu');
+          if (lenis && target) lenis.scrollTo(target, { duration: 0.75 });
+          else if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        if (anchor.hasAttribute('data-jump-filter')) return;
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const target = document.querySelector(href);
+          if (!target) return;
+          e.preventDefault();
+          if (lenis) lenis.scrollTo(target, { duration: 0.75 });
+          else target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // 6. Order Tray Drawer (localStorage-persisted)
+      const STORAGE_KEY = 'coffeebilash_preview_tray_v1';
+      let tray = {};
+      try { tray = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { tray = {}; }
+
+      const trayFab = document.getElementById('tray-fab');
+      const trayBadge = document.getElementById('tray-badge');
+      const trayBackdrop = document.getElementById('tray-backdrop');
+      const trayDrawer = document.getElementById('order-drawer');
+      const trayClose = document.getElementById('tray-close');
+      const trayItemsEl = document.getElementById('tray-items');
+      const trayTotalEl = document.getElementById('tray-total');
+      const trayConfirm = document.getElementById('tray-confirm');
+      const trayStatus = document.getElementById('tray-status');
+
+      function saveTray() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tray)); } catch {}
+      }
+      function renderTray() {
+        const entries = Object.values(tray);
+        const totalCount = entries.reduce((sum, item) => sum + item.qty, 0);
+        const totalPrice = entries.reduce((sum, item) => sum + item.qty * item.price, 0);
+        trayBadge.textContent = String(totalCount);
+        trayTotalEl.textContent = '$' + totalPrice.toFixed(2);
+        trayConfirm.disabled = totalCount === 0;
+
+        if (entries.length === 0) {
+          trayItemsEl.innerHTML = '<div class="tray-empty">Your Order Tray is empty. Add coffee or pastries from Signature Favorites!</div>';
+          return;
+        }
+        trayItemsEl.innerHTML = entries.map((item) => `
+          <div class="tray-item">
+            <div class="tray-item-info">
+              <strong>${item.name}</strong>
+              <span>$${(item.price * item.qty).toFixed(2)} ($${item.price.toFixed(2)} each)</span>
+            </div>
+            <div class="tray-qty">
+              <button type="button" aria-label="Decrease ${item.name}" data-act="dec" data-id="${item.id}">-</button>
+              <span>${item.qty}</span>
+              <button type="button" aria-label="Increase ${item.name}" data-act="inc" data-id="${item.id}">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      function openDrawer() {
+        trayBackdrop.classList.add('open');
+        trayDrawer.classList.add('open');
+        trayDrawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeDrawer() {
+        trayBackdrop.classList.remove('open');
+        trayDrawer.classList.remove('open');
+        trayDrawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.sig-add-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const name = btn.dataset.name;
+          const price = parseFloat(btn.dataset.price);
+          if (!tray[id]) tray[id] = { id, name, price, qty: 0 };
+          tray[id].qty += 1;
+          trayStatus.textContent = '';
+          saveTray();
+          renderTray();
+          openDrawer();
+        });
+      });
+
+      trayItemsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const id = btn.dataset.id;
+        if (!tray[id]) return;
+        if (btn.dataset.act === 'inc') tray[id].qty += 1;
+        else {
+          tray[id].qty -= 1;
+          if (tray[id].qty <= 0) delete tray[id];
+        }
+        saveTray();
+        renderTray();
+      });
+
+      trayFab.addEventListener('click', openDrawer);
+      trayClose.addEventListener('click', closeDrawer);
+      trayBackdrop.addEventListener('click', closeDrawer);
+
+      trayConfirm.addEventListener('click', () => {
+        tray = {};
+        saveTray();
+        renderTray();
+        trayStatus.textContent = 'Order confirmed! Your fresh CoffeeBilash order is being prepared.';
+      });
+
+      // 7. Footer Newsletter Feedback
+      const newsForm = document.getElementById('cb-newsletter-form');
+      const newsMsg = document.getElementById('cb-newsletter-msg');
+      newsForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        newsMsg.textContent = 'Thank you! Fresh brew alerts are on the way.';
+        newsForm.reset();
+      });
+
+      renderTray();
+    })();
+  </script>
+</body>
+</html>

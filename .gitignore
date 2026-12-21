@@ -1,0 +1,8 @@
+brew-and-bean/
+coffeebilash-app/
+node_modules/
+.cloudflare/
+.env
+.env.*
+.DS_Store
+preview-sandbox.html

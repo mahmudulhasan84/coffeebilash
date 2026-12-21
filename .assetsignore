@@ -1,0 +1,11 @@
+brew-and-bean/
+coffeebilash-app/
+node_modules/
+.git/
+.github/
+.cloudflare/
+.gitignore
+.assetsignore
+cloudflare.config.ts
+package.json
+preview-sandbox.html
