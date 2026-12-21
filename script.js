@@ -603,11 +603,13 @@ function initHeaderExtras() {
       if (user && user.email) {
         body.innerHTML = `
           <div style="text-align:center; padding:0.5rem 0;">
-            <p style="font-size:1.1rem; font-weight:700; color:#3E2723; margin-bottom:0.3rem;">Welcome back, ${user.name || "Coffee Lover"}!</p>
-            <p style="font-size:0.9rem; color:var(--color-text-muted); margin-bottom:1.2rem;">${user.email} &bull; 120 Brew Points</p>
+            <p id="cb-acc-welcome" style="font-size:1.1rem; font-weight:700; color:#3E2723; margin-bottom:0.3rem;"></p>
+            <p id="cb-acc-meta" style="font-size:0.9rem; color:var(--color-text-muted); margin-bottom:1.2rem;"></p>
             <button type="button" id="cb-logout-btn" class="btn-primary" style="width:100%;">Sign Out</button>
           </div>
         `;
+        body.querySelector("#cb-acc-welcome").textContent = `Welcome back, ${user.name || "Coffee Lover"}!`;
+        body.querySelector("#cb-acc-meta").textContent = `${user.email} • 120 Brew Points`;
         body.querySelector("#cb-logout-btn").addEventListener("click", () => {
           localStorage.removeItem("coffeebilash_member");
           renderAccount();
@@ -791,14 +793,10 @@ function initLanguageSwitcher() {
     "Keeps every shift running smoothly while making sure every guest feels welcomed.": "প্রতিটি শিফট সুচারুভাবে পরিচালনা করেন এবং প্রতিটি অতিথির আন্তরিক সেবা নিশ্চিত করেন।",
     "Visit Us in Dhaka": "ঢাকায় আমাদের শাখাসমূহ",
     "Four neighborhood CoffeeBilash lounges across Dhaka, each crafted with its own warm atmosphere.": "ঢাকা জুড়ে চারটি কফিবিলাশ লাউঞ্জ, যার প্রতিটিই সাজানো হয়েছে নিজস্ব উষ্ণ ও আরামদায়ক পরিবেশে।",
-    "Gulshan Flagship": "গুলশান ফ্ল্যাগশিপ",
-    "Road 71, Gulshan 2, Dhaka 1212 • Daily 7:30 AM – 11:30 PM": "রোড ৭১, গুলশান ২, ঢাকা ১২১২ • প্রতিদিন সকাল ৭:৩০ – রাত ১১:৩০",
-    "Mirpur Roastery & Lounge": "মিরপুর রোস্টারি ও লাউঞ্জ",
-    "Plot 14, Mirpur 11, Dhaka 1216 • Daily 8:00 AM – 11:00 PM": "প্লট ১৪, মিরপুর ১১, ঢাকা ১২১৬ • প্রতিদিন সকাল ৮:০০ – রাত ১১:০০",
-    "Bashundhara R/A Corner": "বসুন্ধরা আবাসিক কর্নার",
-    "Block C, Bashundhara R/A, Dhaka 1229 • Daily 8:00 AM – 11:30 PM": "ব্লক সি, বসুন্ধরা আবাসিক এলাকা, ঢাকা ১২২৯ • প্রতিদিন সকাল ৮:০০ – রাত ১১:৩০",
-    "Uttara Lakeview Brew Bar": "উত্তরা লেকভিউ ব্রিউ বার",
-    "Sector 7, Uttara, Dhaka 1230 • Daily 8:00 AM – 11:00 PM": "সেক্টর ৭, উত্তরা, ঢাকা ১২৩০ • প্রতিদিন সকাল ৮:০০ – রাত ১১:০০",
+    "House 42, Road 113, Gulshan-2, Dhaka 1212 • Sun–Thu: 7:30 AM – 11:00 PM • Fri–Sat: 8:00 AM – 11:30 PM": "বাড়ি ৪২, রোড ১১৩, গুলশান-২, ঢাকা ১২১২ • রবি–বৃহঃ: সকাল ৭:৩০ – রাত ১১:০০ • শুক্র–শনি: সকাল ৮:০০ – রাত ১১:৩০",
+    "Plot 18, Avenue 3, Mirpur-11 (Near Pallabi Metro), Dhaka 1216 • Sun–Thu: 8:00 AM – 10:30 PM • Fri–Sat: 8:30 AM – 11:00 PM": "প্লট ১৮, এভিনিউ ৩, মিরপুর-১১ (পল্লবী মেট্রো সংলগ্ন), ঢাকা ১২১৬ • রবি–বৃহঃ: সকাল ৮:০০ – রাত ১০:৩০ • শুক্র–শনি: সকাল ৮:৩০ – রাত ১১:০০",
+    "Block C, Road 6, Bashundhara R/A, Dhaka 1229 • Sun–Thu: 7:30 AM – 11:30 PM • Fri–Sat: 8:00 AM – 12:00 AM": "ব্লক সি, রোড ৬, বসুন্ধরা আবাসিক এলাকা, ঢাকা ১২২৯ • রবি–বৃহঃ: সকাল ৭:৩০ – রাত ১১:৩০ • শুক্র–শনি: সকাল ৮:০০ – রাত ১২:০০",
+    "House 15, Gareeb-e-Newaz Avenue, Sector 11, Uttara, Dhaka 1230 • Sun–Thu: 8:00 AM – 11:00 PM • Fri–Sat: 8:00 AM – 11:30 PM": "বাড়ি ১৫, গরীব-ই-নেওয়াজ এভিনিউ, সেক্টর ১১, উত্তরা, ঢাকা ১২৩০ • রবি–বৃহঃ: সকাল ৮:০০ – রাত ১১:০০ • শুক্র–শনি: সকাল ৮:০০ – রাত ১১:৩০",
     "Have a question, catering request, or feedback? We would love to hear from you.": "কোনো প্রশ্ন, ক্যাটারিং অনুরোধ বা মতামত থাকলে আমাদের জানান—আমরা আপনার কথা শুনতে ভালোবাসি।",
     "Send Us a Message": "আমাদের বার্তা পাঠান",
     "Name": "নাম",
