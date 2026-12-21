@@ -3369,3 +3369,56 @@ html[lang="bn"] body {
   color: rgba(255, 248, 220, 0.65);
   text-decoration: line-through;
 }
+
+/* Gallery Bottom View Our Menu CTA Button */
+.cb-gallery-cta-wrap {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.cb-gallery-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.85rem;
+  border-radius: 999px;
+  border: 2px solid #8B4513;
+  background: #FFFDF5;
+  color: #3E2723;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(62, 39, 35, 0.12);
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.cb-gallery-menu-btn:hover,
+.cb-gallery-menu-btn:focus-visible {
+  background: #6F370F;
+  border-color: #6F370F;
+  color: #FFF8DC;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(62, 39, 35, 0.24);
+}
+
+.cb-gallery-menu-btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #8B4513;
+  color: #FFF8DC;
+  font-size: 0.95rem;
+  transition: background-color 0.28s ease, color 0.28s ease, transform 0.28s ease;
+}
+
+.cb-gallery-menu-btn:hover .cb-gallery-menu-btn-arrow,
+.cb-gallery-menu-btn:focus-visible .cb-gallery-menu-btn-arrow {
+  background: #FFF8DC;
+  color: #6F370F;
+  transform: translateX(4px);
+}

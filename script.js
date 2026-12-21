@@ -809,7 +809,8 @@ function initLanguageSwitcher() {
     "Wild Blueberry Muffin": "ওয়াইল্ড ব্লুবেরি মাফিন",
     "Cinnamon Swirl & Brioche": "সিনামন সুইরল ও ব্রিওশ",
     "Baked Berry Cheesecake": "বেকড বেরি চিজকেক",
-    "Fudge Walnut Brownie": "ফাজ ওয়ালনাট ব্রাউনি"
+    "Fudge Walnut Brownie": "ফাজ ওয়ালনাট ব্রাউনি",
+    "View Our Menu": "আমাদের মেনু দেখুন"
   };
 
   function applyLanguage(lang) {
@@ -895,7 +896,8 @@ function initLanguageSwitcher() {
       ".cb-auth-inline-link",
       ".cb-auth-signout-btn",
       ".cb-offer-page-bar h3",
-      ".gallery-caption"
+      ".gallery-caption",
+      ".cb-gallery-menu-btn-text"
     ];
 
     document.querySelectorAll(selectors.join(",")).forEach((el) => {
