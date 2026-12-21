@@ -799,7 +799,19 @@ function initLanguageSwitcher() {
     "Sign Out": "সাইন আউট",
     "Special Offers": "স্পেশাল অফার",
     "Deals & Combos": "বিশেষ ডিলস ও কম্বো",
-    "Exclusive CoffeeBilash discounts and freshly brewed combos available for a limited time.": "সীমিত সময়ের জন্য কফিবিলাশের বিশেষ ছাড় এবং সদ্য তৈরি কম্বো অফারসমূহ।"
+    "Exclusive CoffeeBilash discounts and freshly brewed combos available for a limited time.": "সীমিত সময়ের জন্য কফিবিলাশের বিশেষ ছাড় এবং সদ্য তৈরি কম্বো অফারসমূহ।",
+    "CoffeeBilash Espresso Bar": "কফিবিলাশ এসপ্রেসো বার",
+    "Golden Hour Pour-Over": "গোল্ডেন আওয়ার পোর-ওভার",
+    "Velvet Espresso Crema": "ভেলভেট এসপ্রেসো ক্রিমা",
+    "18-Hour Slow Cold Brew": "১৮-ঘণ্টার স্লো কোল্ড ব্রিউ",
+    "6AM Butter Croissants": "ভোর ৬টার বাটার ক্রোয়াসাঁ",
+    "Gulshan Garden Lounge": "গুলশান গার্ডেন লাউঞ্জ",
+    "Mirpur Study Corner": "মিরপুর স্টাডি কর্নার",
+    "Bashundhara Pastry Bar": "বসুন্ধরা পেস্ট্রি বার",
+    "Uttara Rooftop Sunset": "উত্তরা রুফটপ সানসেট",
+    "Morning Brew Moments": "সকালের কফি মুহূর্ত",
+    "Artisan Sourdough & Pastries": "আর্টিসান সাওয়ারডো ও পেস্ট্রি",
+    "Signature Latte Art": "সিগনেচার ল্যাটে আর্ট"
   };
 
   function applyLanguage(lang) {
@@ -884,7 +896,8 @@ function initLanguageSwitcher() {
       ".cb-auth-note-label-login",
       ".cb-auth-inline-link",
       ".cb-auth-signout-btn",
-      ".cb-offer-page-bar h3"
+      ".cb-offer-page-bar h3",
+      ".gallery-caption"
     ];
 
     document.querySelectorAll(selectors.join(",")).forEach((el) => {
