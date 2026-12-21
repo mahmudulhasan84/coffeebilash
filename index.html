@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="images/cb-monogram.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Lobster+Two:ital,wght@1,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Galada&family=Lobster+Two:ital,wght@1,700&display=swap">
   <link rel="stylesheet" href="style.css">
   <style>
     /* ======================================================================
@@ -1108,109 +1108,199 @@
       text-decoration: line-through;
     }
 
-    /* 8. Section 5: Full-Bleed Dhaka Café Story Showcase */
+    /* 8. Section 5: Editorial Collage Story Showcase (Sightglass-Inspired) */
     .cb-parallax-section {
       position: relative;
-      padding: 4.5rem 0;
-      background: #1C110D;
+      padding: 3.75rem 0 4.25rem;
+      background: linear-gradient(135deg, #FBF2E1 0%, #EFE6D6 50%, #DDE1D9 100%);
       overflow: hidden;
       z-index: 5;
-      min-height: 480px;
-      display: flex;
+      color: #241915;
+    }
+    .cb-collage-botanical {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.36;
+      color: #4E3B31;
+      z-index: 1;
+    }
+    .cb-collage-botanical--left {
+      top: -10px;
+      left: -30px;
+      width: 240px;
+    }
+    .cb-collage-botanical--right {
+      bottom: -15px;
+      right: -25px;
+      width: 270px;
+    }
+    .cb-collage-stage {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
       align-items: center;
     }
-    .cb-story-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 24% center;
-      z-index: 0;
-      transform: scale(1.03);
-      will-change: transform;
-    }
-    .cb-story-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(180deg, rgba(20, 12, 9, 0.45) 0%, rgba(20, 12, 9, 0.78) 55%, rgba(20, 12, 9, 0.9) 100%);
-    }
-    .cb-parallax-title {
-      position: relative;
-      z-index: 3;
-      max-width: 520px;
+    .cb-collage-center {
+      text-align: center;
+      max-width: 460px;
       margin: 0 auto;
-      text-align: left;
-      padding: 1.65rem;
-      border-radius: 22px;
-      background: rgba(24, 14, 11, 0.62);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 213, 128, 0.24);
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.38);
+      position: relative;
+      z-index: 4;
     }
-    .cb-parallax-title .cb-chapter-kicker {
-      color: #FFD580;
-      background: rgba(255, 213, 128, 0.12);
-      border-color: rgba(255, 213, 128, 0.28);
-      margin-bottom: 0.9rem;
+    .cb-collage-brand-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      font-weight: 500;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #2C221E;
+      margin-bottom: 0.35rem;
     }
-    .cb-parallax-title h2 {
-      font-size: clamp(1.75rem, 4.4vw, 2.85rem);
-      color: #FFF8DC;
-      line-height: 1.14;
-      margin-bottom: 0.85rem;
+    .cb-collage-zig {
+      display: block;
+      width: 148px;
+      height: 16px;
+      margin: 0 auto 0.85rem;
+      color: #3E2723;
     }
-    .cb-parallax-title p {
-      font-size: clamp(0.94rem, 2.2vw, 1.04rem);
-      color: rgba(255, 248, 220, 0.86);
-      line-height: 1.68;
-      margin: 0 0 1.25rem;
+    .cb-collage-title {
+      font-family: var(--font-body);
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: #231814;
+      margin: 0 0 0.55rem;
     }
-    .cb-story-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+    .cb-collage-year {
+      font-family: var(--font-body);
+      font-size: clamp(1.25rem, 2.8vw, 1.8rem);
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      color: #3E2723;
       margin-bottom: 1.45rem;
     }
-    .cb-story-pill {
+    .cb-collage-center .cb-pill-cta {
+      background: #2C1D18;
+      color: #FFF8DC;
+      border-color: #2C1D18;
+      box-shadow: 0 14px 30px rgba(44, 29, 24, 0.22);
+    }
+    .cb-collage-center .cb-pill-cta:hover {
+      background: #8B4513;
+      border-color: #8B4513;
+    }
+    .cb-collage-cards-mobile {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .cb-collage-frame {
+      position: relative;
+      padding: 6px;
+      background: linear-gradient(135deg, #2D5A4C 0%, #8B5E3C 52%, #4A7C6B 100%);
+      box-shadow: 0 18px 36px rgba(34, 22, 18, 0.16);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cb-collage-frame:hover {
+      transform: translateY(-5px) rotate(-0.8deg);
+    }
+    .cb-collage-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .cb-collage-note {
       display: inline-flex;
       align-items: center;
-      padding: 0.3rem 0.72rem;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: #FFD580;
-      background: rgba(255, 248, 220, 0.09);
-      border: 1px solid rgba(255, 213, 128, 0.24);
+      gap: 0.3rem;
+      margin-top: 0.45rem;
+      font-family: 'Caveat', 'Lobster Two', cursive;
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: #2C221E;
+      line-height: 1.1;
     }
-    .cb-parallax-title .cb-pill-cta {
-      background: #FFFDF5;
-      color: #3E2723;
-      border-color: rgba(255, 253, 245, 0.9);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    .cb-collage-sticker {
+      display: none;
     }
-    .cb-parallax-title .cb-pill-cta:hover {
-      background: #8B4513;
-      color: #FFF8DC;
-      border-color: #FFD580;
-    }
-    @media (min-width: 901px) {
+    @media (min-width: 960px) {
       .cb-parallax-section {
-        padding: 6.5rem 0;
-        min-height: 580px;
+        padding: 4.75rem 0;
+        min-height: 600px;
+        display: flex;
+        align-items: center;
       }
-      .cb-story-bg {
-        object-position: left center;
+      .cb-collage-botanical--left {
+        width: 340px;
+        left: -20px;
       }
-      .cb-story-scrim {
-        background: linear-gradient(90deg, rgba(18, 10, 8, 0.06) 0%, rgba(18, 10, 8, 0.22) 44%, rgba(18, 10, 8, 0.78) 74%, rgba(18, 10, 8, 0.9) 100%);
+      .cb-collage-botanical--right {
+        width: 380px;
+        right: -10px;
       }
-      .cb-parallax-title {
-        margin: 0 0 0 auto;
-        padding: 2.2rem 2.35rem;
+      .cb-collage-stage {
+        display: block;
+        min-height: 460px;
+      }
+      .cb-collage-center {
+        padding: 6.2rem 0;
+      }
+      .cb-collage-cards-mobile {
+        display: contents;
+      }
+      .cb-collage-item {
+        position: absolute;
+        z-index: 3;
+      }
+      .cb-collage-item--roast {
+        top: 52px;
+        left: 2%;
+        width: 280px;
+      }
+      .cb-collage-item--roast .cb-collage-frame img {
+        aspect-ratio: 1 / 1;
+      }
+      .cb-collage-item--brew {
+        top: 0;
+        right: 12%;
+        width: 215px;
+      }
+      .cb-collage-item--brew .cb-collage-frame img {
+        aspect-ratio: 4 / 4;
+      }
+      .cb-collage-item--pastry {
+        bottom: 6px;
+        right: 1.5%;
+        width: 205px;
+      }
+      .cb-collage-item--pastry .cb-collage-frame img {
+        aspect-ratio: 4 / 3;
+      }
+      .cb-collage-sticker {
+        position: absolute;
+        display: block;
+        z-index: 4;
+        pointer-events: none;
+        filter: drop-shadow(0 12px 20px rgba(44, 29, 24, 0.16));
+      }
+      .cb-collage-sticker--cup {
+        top: 22px;
+        left: 23%;
+        width: 84px;
+        transform: rotate(-8deg);
+      }
+      .cb-collage-sticker--seal {
+        bottom: 12px;
+        left: 33%;
+        width: 112px;
+        transform: rotate(7deg);
       }
     }
 
@@ -2003,19 +2093,113 @@
       </div>
     </section>
 
-    <!-- 5. Full-Bleed Dhaka Café Story Showcase -->
+    <!-- 5. Editorial Collage Story Showcase (Sightglass-Inspired) -->
     <section class="cb-parallax-section" id="ingredients-parallax">
-      <img src="images/story-dhaka-cafe.jpg" alt="CoffeeBilash Dhaka Artisan Café Interior" class="cb-story-bg" loading="lazy" decoding="async">
-      <div class="cb-story-scrim" aria-hidden="true"></div>
+      <!-- Botanical Coffee Branch Line-Art -->
+      <svg class="cb-collage-botanical cb-collage-botanical--left" viewBox="0 0 320 360" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M-10 40 C60 65, 130 60, 210 110"/>
+        <path d="M40 55 C55 20, 105 18, 125 48 C95 72, 65 72, 40 55 Z"/>
+        <path d="M115 68 C130 28, 185 26, 205 60 C175 84, 140 85, 115 68 Z"/>
+        <circle cx="88" cy="95" r="14"/>
+        <circle cx="114" cy="108" r="12"/>
+        <circle cx="94" cy="122" r="11"/>
+        <path d="M180 96 C220 90, 265 110, 290 155"/>
+        <path d="M-5 240 C40 220, 95 230, 125 265"/>
+        <circle cx="48" cy="260" r="13"/>
+        <circle cx="72" cy="272" r="11"/>
+      </svg>
+      <svg class="cb-collage-botanical cb-collage-botanical--right" viewBox="0 0 340 360" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M350 320 C260 280, 190 250, 135 170"/>
+        <path d="M210 255 C165 240, 140 195, 168 172 C202 185, 222 220, 210 255 Z"/>
+        <path d="M265 280 C225 295, 185 275, 195 240 C230 238, 258 252, 265 280 Z"/>
+        <circle cx="165" cy="285" r="14"/>
+        <circle cx="142" cy="266" r="12"/>
+        <circle cx="132" cy="292" r="11"/>
+        <path d="M340 140 C290 120, 255 95, 240 50"/>
+        <circle cx="275" cy="96" r="13"/>
+        <circle cx="298" cy="112" r="11"/>
+      </svg>
 
-      <div class="container">
-        <div class="cb-parallax-title">
-          <h2>Every Cup Holds a Quiet Dhaka Story</h2>
-          <p>From a single pour-over counter in Gulshan to Dhaka's favorite evening adda—discover the beans, the bakers, and the warmth behind CoffeeBilash.</p>
+      <div class="container cb-collage-stage">
+        <div class="cb-collage-center">
+          <span class="cb-collage-brand-kicker">COFFEEBILASH</span>
+          <svg class="cb-collage-zig" viewBox="0 0 150 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6,13 38,5 62,13 96,5 120,13 144,6"/>
+          </svg>
+          <h2 class="cb-collage-title">CRAFT &amp;<br>STORY</h2>
+          <div class="cb-collage-year">&mdash; 2026 &mdash;</div>
           <a href="about.html#our-story" class="cb-pill-cta">
             <span>Know Our Story</span>
             <span class="cb-pill-cta-badge" aria-hidden="true">&rarr;</span>
           </a>
+        </div>
+
+        <!-- Floating Cutout Stickers (Desktop) -->
+        <svg class="cb-collage-sticker cb-collage-sticker--cup" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="cb-holo" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D7ECE8"/>
+              <stop offset="50%" stop-color="#F6E6D4"/>
+              <stop offset="100%" stop-color="#D6DEEE"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="52" r="38" fill="url(#cb-holo)" stroke="#FFFDF5" stroke-width="4"/>
+          <path d="M30 44 H66 L61 68 C60 73, 36 73, 35 68 Z" fill="#231814"/>
+          <path d="M65 48 C73 48, 73 61, 63 62" fill="none" stroke="#231814" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M41 34 C38 26, 46 24, 44 16 M53 34 C50 26, 58 24, 56 16" fill="none" stroke="#8B4513" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <svg class="cb-collage-sticker cb-collage-sticker--seal" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="cb-holo-seal" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#B9D7D0"/>
+              <stop offset="45%" stop-color="#E8D7EA"/>
+              <stop offset="100%" stop-color="#F7E5BD"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="52" fill="url(#cb-holo-seal)" stroke="#FFFDF5" stroke-width="4"/>
+          <circle cx="60" cy="60" r="42" fill="none" stroke="#2C221E" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="60" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#2C221E">DHAKA</text>
+          <text x="60" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#8B4513">ROASTERY</text>
+        </svg>
+
+        <!-- Framed Editorial Collage Cards -->
+        <div class="cb-collage-cards-mobile">
+          <div class="cb-collage-item cb-collage-item--roast">
+            <div class="cb-collage-frame">
+              <img src="images/spotlight-velvet-espresso.jpg" alt="CoffeeBilash Single-Origin Roasts" loading="lazy" decoding="async">
+            </div>
+            <span class="cb-collage-note">
+              <svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <path d="M2 15 C8 14, 14 9, 17 3 M13 5 L17 3 L19 7"/>
+              </svg>
+              <span>Single-origin roasts</span>
+            </span>
+          </div>
+
+          <div class="cb-collage-item cb-collage-item--brew">
+            <div class="cb-collage-frame">
+              <img src="images/spotlight-slow-cold-brew.jpg" alt="CoffeeBilash Cold Brew" loading="lazy" decoding="async">
+            </div>
+            <span class="cb-collage-note">
+              <svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <path d="M2 15 C8 14, 14 9, 17 3 M13 5 L17 3 L19 7"/>
+              </svg>
+              <span>Velvet cold brew</span>
+            </span>
+          </div>
+
+          <div class="cb-collage-item cb-collage-item--pastry">
+            <div class="cb-collage-frame">
+              <img src="images/spotlight-butter-croissant.jpg" alt="CoffeeBilash 6am Butter Bakes" loading="lazy" decoding="async">
+            </div>
+            <span class="cb-collage-note">
+              <svg width="24" height="18" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <path d="M2 15 C8 14, 14 9, 17 3 M13 5 L17 3 L19 7"/>
+              </svg>
+              <span>6am butter bakes</span>
+            </span>
+          </div>
         </div>
       </div>
     </section>
