@@ -670,8 +670,9 @@ function initLanguageSwitcher() {
     "Signature Favorites": "সিগনেচার ফেভারিটস",
     "Handcrafted espresso and warm oven-fresh pastries—filter by craving and add to your Order Tray.": "হাতে তৈরি এসপ্রেসো ও গরম পেস্ট্রি—পছন্দমতো বেছে নিয়ে অর্ডার ট্রেতে যোগ করুন।",
     "All": "সবগুলো",
-    "☕ Drinks": "☕ পানীয়",
-    "🥐 Pastries": "🥐 পেস্ট্রি",
+    "Drinks": "পানীয়",
+    "Pastries": "পেস্ট্রি",
+    "All Items": "সব আইটেম",
     "+ Add to Tray": "+ ট্রেতে যোগ করুন",
     "Your Order Tray": "আপনার অর্ডার ট্রে",
     "Total": "মোট",
@@ -923,7 +924,9 @@ function initLanguageSwitcher() {
       ".gallery-caption",
       ".cb-gallery-menu-btn-text",
       ".menu-card h3",
-      ".menu-badge"
+      ".menu-badge",
+      ".filter-btn",
+      ".category-title"
     ];
 
     document.querySelectorAll(selectors.join(",")).forEach((el) => {
