@@ -810,7 +810,31 @@ function initLanguageSwitcher() {
     "Cinnamon Swirl & Brioche": "সিনামন সুইরল ও ব্রিওশ",
     "Baked Berry Cheesecake": "বেকড বেরি চিজকেক",
     "Fudge Walnut Brownie": "ফাজ ওয়ালনাট ব্রাউনি",
-    "View Our Menu": "আমাদের মেনু দেখুন"
+    "View Our Menu": "আমাদের মেনু দেখুন",
+    "Espresso": "এসপ্রেসো",
+    "Latte": "ল্যাটে",
+    "Cappuccino": "ক্যাপুচিনো",
+    "Hot Chocolate": "হট চকলেট",
+    "Iced Coffee": "আইসড কফি",
+    "Chai Latte": "চাই ল্যাটে",
+    "Croissant": "ক্রোয়াসাঁ",
+    "Blueberry Muffin": "ব্লুবেরি মাফিন",
+    "Cinnamon Roll": "সিনামন রোল",
+    "Chocolate Chip Cookie": "চকলেট চিপ কুকি",
+    "Scone": "স্কোন",
+    "Danish Pastry": "ড্যানিশ পেস্ট্রি",
+    "House Roast": "হাউস রোস্ট",
+    "Best Seller": "বেস্ট সেলার",
+    "Classic": "ক্লাসিক",
+    "Belgian Cocoa": "বেলজিয়ান কোকো",
+    "Iced Classic": "আইসড ক্লাসিক",
+    "Spiced Blend": "স্পাইসড ব্লেন্ড",
+    "6AM Fresh": "ভোর ৬টার ফ্রেশ",
+    "House Favorite": "সবার প্রিয়",
+    "Warm Glaze": "উষ্ণ গ্লেজ",
+    "Chef's Pick": "শেফের পছন্দ",
+    "Tea Pairing": "চায়ের সাথে জুটি",
+    "Seasonal": "সিজনাল"
   };
 
   function applyLanguage(lang) {
@@ -897,7 +921,9 @@ function initLanguageSwitcher() {
       ".cb-auth-signout-btn",
       ".cb-offer-page-bar h3",
       ".gallery-caption",
-      ".cb-gallery-menu-btn-text"
+      ".cb-gallery-menu-btn-text",
+      ".menu-card h3",
+      ".menu-badge"
     ];
 
     document.querySelectorAll(selectors.join(",")).forEach((el) => {

@@ -1776,12 +1776,56 @@ html[lang="bn"] body {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-bottom: 4px solid rgba(139, 69, 19, 0.22);
-  border-radius: var(--radius-md);
-  padding: 1.25rem;
+  border-radius: 20px;
+  padding: 0;
+  overflow: hidden;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+.menu-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #2C1D18;
+}
+
+.menu-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-card:hover .menu-card-media img {
+  transform: scale(1.06);
+}
+
+.menu-badge {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 245, 0.92);
+  color: #3E2723;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(24, 14, 11, 0.18);
+  border: 1px solid rgba(139, 69, 19, 0.18);
+}
+
+.menu-card-body {
+  padding: 1.1rem 1.2rem 0.45rem;
+}
+
+.menu-card-footer {
+  padding: 0 1.2rem 1.15rem;
 }
 
 .menu-card:hover {
