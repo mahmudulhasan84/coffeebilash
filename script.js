@@ -510,15 +510,15 @@ function initHeaderExtras() {
   // Quick Menu Search Modal
   if (searchBtn) {
     const items = [
-      { name: "Signature Velvet Latte", cat: "Drinks", price: "$4.50", href: "index.html#signature-menu" },
-      { name: "Butter Croissant", cat: "Pastries", price: "$3.00", href: "index.html#signature-menu" },
-      { name: "18-Hour Iced Coffee", cat: "Drinks", price: "$3.50", href: "index.html#signature-menu" },
-      { name: "Blueberry Muffin", cat: "Pastries", price: "$3.50", href: "index.html#signature-menu" },
-      { name: "Cappuccino", cat: "Drinks", price: "$4.00", href: "index.html#signature-menu" },
-      { name: "Cinnamon Roll", cat: "Pastries", price: "$4.00", href: "index.html#signature-menu" },
-      { name: "Espresso", cat: "Drinks", price: "$3.50", href: "menu.html" },
-      { name: "Hot Chocolate", cat: "Drinks", price: "$4.00", href: "menu.html" },
-      { name: "Chai Latte", cat: "Drinks", price: "$4.50", href: "menu.html" }
+      { name: "Signature Velvet Latte", cat: "Drinks", price: "৳320", href: "index.html#signature-menu" },
+      { name: "Butter Croissant", cat: "Pastries", price: "৳240", href: "index.html#signature-menu" },
+      { name: "18-Hour Iced Coffee", cat: "Drinks", price: "৳290", href: "index.html#signature-menu" },
+      { name: "Blueberry Muffin", cat: "Pastries", price: "৳260", href: "index.html#signature-menu" },
+      { name: "Cappuccino", cat: "Drinks", price: "৳300", href: "index.html#signature-menu" },
+      { name: "Cinnamon Roll", cat: "Pastries", price: "৳280", href: "index.html#signature-menu" },
+      { name: "Espresso", cat: "Drinks", price: "৳220", href: "menu.html" },
+      { name: "Hot Chocolate", cat: "Drinks", price: "৳310", href: "menu.html" },
+      { name: "Chai Latte", cat: "Drinks", price: "৳280", href: "menu.html" }
     ];
 
     const backdrop = document.createElement("div");
