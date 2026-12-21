@@ -801,17 +801,15 @@ function initLanguageSwitcher() {
     "Deals & Combos": "বিশেষ ডিলস ও কম্বো",
     "Exclusive CoffeeBilash discounts and freshly brewed combos available for a limited time.": "সীমিত সময়ের জন্য কফিবিলাশের বিশেষ ছাড় এবং সদ্য তৈরি কম্বো অফারসমূহ।",
     "CoffeeBilash Espresso Bar": "কফিবিলাশ এসপ্রেসো বার",
-    "Golden Hour Pour-Over": "গোল্ডেন আওয়ার পোর-ওভার",
-    "Velvet Espresso Crema": "ভেলভেট এসপ্রেসো ক্রিমা",
-    "18-Hour Slow Cold Brew": "১৮-ঘণ্টার স্লো কোল্ড ব্রিউ",
-    "6AM Butter Croissants": "ভোর ৬টার বাটার ক্রোয়াসাঁ",
-    "Gulshan Garden Lounge": "গুলশান গার্ডেন লাউঞ্জ",
-    "Mirpur Study Corner": "মিরপুর স্টাডি কর্নার",
-    "Bashundhara Pastry Bar": "বসুন্ধরা পেস্ট্রি বার",
-    "Uttara Rooftop Sunset": "উত্তরা রুফটপ সানসেট",
-    "Morning Brew Moments": "সকালের কফি মুহূর্ত",
-    "Artisan Sourdough & Pastries": "আর্টিসান সাওয়ারডো ও পেস্ট্রি",
-    "Signature Latte Art": "সিগনেচার ল্যাটে আর্ট"
+    "French Butter Croissant": "ফ্রেঞ্চ বাটার ক্রোয়াসাঁ",
+    "Artisan Rosetta Latte": "আর্টিসান রোজেটা ল্যাটে",
+    "Iced Caramel Macchiato": "আইসড ক্যারামেল মাকিয়াটো",
+    "Ceremonial Matcha Latte": "সেরিমোনিয়াল মাচা ল্যাটে",
+    "Belgian Dark Mocha": "বেলজিয়ান ডার্ক মোকা",
+    "Wild Blueberry Muffin": "ওয়াইল্ড ব্লুবেরি মাফিন",
+    "Cinnamon Swirl & Brioche": "সিনামন সুইরল ও ব্রিওশ",
+    "Baked Berry Cheesecake": "বেকড বেরি চিজকেক",
+    "Fudge Walnut Brownie": "ফাজ ওয়ালনাট ব্রাউনি"
   };
 
   function applyLanguage(lang) {
