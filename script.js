@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initStickyScrollHeader();
   initBranchMap();
   initContactBranches();
+  initAuthPage();
 });
 
 /**
@@ -577,75 +578,10 @@ function initHeaderExtras() {
     results.addEventListener("click", closeSearch);
   }
 
-  // Account Modal
-  if (accountBtn) {
-    const backdrop = document.createElement("div");
-    backdrop.id = "cb-account-modal";
-    backdrop.className = "cb-modal-backdrop";
-    backdrop.setAttribute("aria-hidden", "true");
-    backdrop.innerHTML = `
-      <div class="cb-modal" role="dialog" aria-label="CoffeeBilash Account">
-        <div class="cb-modal-head">
-          <h3>CoffeeBilash Member</h3>
-          <button type="button" class="cb-modal-close" aria-label="Close Account">&times;</button>
-        </div>
-        <div class="cb-modal-body" id="cb-account-body"></div>
-      </div>
-    `;
-    document.body.appendChild(backdrop);
-
-    const body = backdrop.querySelector("#cb-account-body");
-    const closeBtn = backdrop.querySelector(".cb-modal-close");
-
-    function renderAccount() {
-      let user = null;
-      try { user = JSON.parse(localStorage.getItem("coffeebilash_member") || "null"); } catch { user = null; }
-      if (user && user.email) {
-        body.innerHTML = `
-          <div style="text-align:center; padding:0.5rem 0;">
-            <p id="cb-acc-welcome" style="font-size:1.1rem; font-weight:700; color:#3E2723; margin-bottom:0.3rem;"></p>
-            <p id="cb-acc-meta" style="font-size:0.9rem; color:var(--color-text-muted); margin-bottom:1.2rem;"></p>
-            <button type="button" id="cb-logout-btn" class="btn-primary" style="width:100%;">Sign Out</button>
-          </div>
-        `;
-        body.querySelector("#cb-acc-welcome").textContent = `Welcome back, ${user.name || "Coffee Lover"}!`;
-        body.querySelector("#cb-acc-meta").textContent = `${user.email} • 120 Brew Points`;
-        body.querySelector("#cb-logout-btn").addEventListener("click", () => {
-          localStorage.removeItem("coffeebilash_member");
-          renderAccount();
-        });
-      } else {
-        body.innerHTML = `
-          <form id="cb-login-form" style="display:flex; flex-direction:column; gap:0.85rem;">
-            <input type="text" id="cb-acc-name" class="cb-search-input" style="margin:0;" placeholder="Your Name" required>
-            <input type="email" id="cb-acc-email" class="cb-search-input" style="margin:0;" placeholder="Email Address" required>
-            <button type="submit" class="btn-primary" style="width:100%;">Sign In / Join Rewards</button>
-          </form>
-        `;
-        body.querySelector("#cb-login-form").addEventListener("submit", (e) => {
-          e.preventDefault();
-          const name = body.querySelector("#cb-acc-name").value.trim();
-          const email = body.querySelector("#cb-acc-email").value.trim();
-          try { localStorage.setItem("coffeebilash_member", JSON.stringify({ name, email })); } catch {}
-          renderAccount();
-        });
-      }
-    }
-
+  // Account Link Fallback (if button is used anywhere)
+  if (accountBtn && accountBtn.tagName === "BUTTON") {
     accountBtn.addEventListener("click", () => {
-      renderAccount();
-      backdrop.classList.add("open");
-      backdrop.setAttribute("aria-hidden", "false");
-    });
-    closeBtn.addEventListener("click", () => {
-      backdrop.classList.remove("open");
-      backdrop.setAttribute("aria-hidden", "true");
-    });
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) {
-        backdrop.classList.remove("open");
-        backdrop.setAttribute("aria-hidden", "true");
-      }
+      window.location.href = "login.html";
     });
   }
 
@@ -836,7 +772,20 @@ function initLanguageSwitcher() {
     "25% OFF": "২৫% ছাড়",
     "30% OFF": "৩০% ছাড়",
     "20% OFF": "২০% ছাড়",
-    "35% OFF": "৩৫% ছাড়"
+    "35% OFF": "৩৫% ছাড়",
+    "Member Account": "সদস্য অ্যাকাউন্ট",
+    "Log in with Google or create your CoffeeBilash account to earn Brew Points and unlock special offers.": "গুগল দিয়ে লগ ইন করুন অথবা নতুন অ্যাকাউন্ট তৈরি করে ব্রিউ পয়েন্ট ও বিশেষ অফার উপভোগ করুন।",
+    "Log In": "লগ ইন",
+    "Create Account": "অ্যাকাউন্ট তৈরি করুন",
+    "Continue with Google": "গুগল দিয়ে চালিয়ে যান",
+    "or continue with email": "অথবা ইমেইল দিয়ে চালিয়ে যান",
+    "Full Name": "পুরো নাম",
+    "Password": "পাসওয়ার্ড",
+    "Confirm Password": "পাসওয়ার্ড নিশ্চিত করুন",
+    "Don't have an account?": "অ্যাকাউন্ট নেই?",
+    "Already have an account?": "ইতিমধ্যে অ্যাকাউন্ট আছে?",
+    "Explore Menu": "মেনু দেখুন",
+    "Sign Out": "সাইন আউট"
   };
 
   function applyLanguage(lang) {
@@ -907,7 +856,15 @@ function initLanguageSwitcher() {
       ".cb-branch-detail-desc",
       ".cb-branch-map-heading",
       "#cb-offer-timer-text",
-      ".cb-offer-badge span"
+      ".cb-offer-badge span",
+      ".cb-auth-tab",
+      ".cb-google-btn-text",
+      ".cb-auth-divider-text",
+      ".cb-auth-submit",
+      ".cb-auth-note-label",
+      ".cb-auth-note-label-login",
+      ".cb-auth-inline-link",
+      ".cb-auth-signout-btn"
     ];
 
     document.querySelectorAll(selectors.join(",")).forEach((el) => {
@@ -1136,4 +1093,156 @@ function initContactBranches() {
       }
     });
   });
+}
+
+function initAuthPage() {
+  const guestView = document.getElementById("cb-auth-guest-view");
+  const memberView = document.getElementById("cb-auth-member-view");
+  if (!guestView || !memberView) return;
+
+  const tabLogin = document.getElementById("cb-tab-login");
+  const tabSignup = document.getElementById("cb-tab-signup");
+  const loginForm = document.getElementById("cb-auth-login-form");
+  const signupForm = document.getElementById("cb-auth-signup-form");
+  const switchToSignup = document.getElementById("cb-switch-to-signup");
+  const switchToLogin = document.getElementById("cb-switch-to-login");
+  const googleBtn = document.getElementById("cb-google-login-btn");
+  const statusEl = document.getElementById("cb-auth-status");
+  const signOutBtn = document.getElementById("cb-auth-signout-btn");
+
+  const MEMBER_KEY = "coffeebilash_member";
+  const USERS_KEY = "coffeebilash_users";
+
+  function showStatus(msg, isSuccess = false) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.classList.toggle("is-success", isSuccess);
+    statusEl.hidden = false;
+  }
+
+  function clearStatus() {
+    if (!statusEl) return;
+    statusEl.hidden = true;
+    statusEl.textContent = "";
+    statusEl.classList.remove("is-success");
+  }
+
+  function setTab(mode) {
+    clearStatus();
+    const isSignup = mode === "signup";
+    tabLogin.classList.toggle("active", !isSignup);
+    tabSignup.classList.toggle("active", isSignup);
+    tabLogin.setAttribute("aria-selected", String(!isSignup));
+    tabSignup.setAttribute("aria-selected", String(isSignup));
+    loginForm.hidden = isSignup;
+    signupForm.hidden = !isSignup;
+  }
+
+  function renderAuthState() {
+    let member = null;
+    try { member = JSON.parse(localStorage.getItem(MEMBER_KEY) || "null"); } catch { member = null; }
+    if (member && member.email) {
+      guestView.hidden = true;
+      memberView.hidden = false;
+      const name = member.name || "Coffee Lover";
+      const initials = name
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((p) => p[0].toUpperCase())
+        .join("") || "CB";
+      document.getElementById("cb-member-avatar").textContent = initials;
+      document.getElementById("cb-member-name").textContent = name;
+      document.getElementById("cb-member-email").textContent = member.email;
+      document.getElementById("cb-member-provider").textContent =
+        member.provider === "google" ? "Signed in with Google" : "CoffeeBilash Member";
+    } else {
+      guestView.hidden = false;
+      memberView.hidden = true;
+    }
+  }
+
+  tabLogin.addEventListener("click", () => setTab("login"));
+  tabSignup.addEventListener("click", () => setTab("signup"));
+  if (switchToSignup) switchToSignup.addEventListener("click", () => setTab("signup"));
+  if (switchToLogin) switchToLogin.addEventListener("click", () => setTab("login"));
+
+  if (googleBtn) {
+    googleBtn.addEventListener("click", () => {
+      const user = {
+        name: "CoffeeBilash Google Guest",
+        email: "google.member@coffeebilash.com",
+        provider: "google"
+      };
+      try { localStorage.setItem(MEMBER_KEY, JSON.stringify(user)); } catch {}
+      renderAuthState();
+    });
+  }
+
+  if (signupForm) {
+    signupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearStatus();
+      const name = document.getElementById("cb-signup-name").value.trim();
+      const email = document.getElementById("cb-signup-email").value.trim().toLowerCase();
+      const phone = document.getElementById("cb-signup-phone").value.trim();
+      const pass = document.getElementById("cb-signup-password").value;
+      const confirm = document.getElementById("cb-signup-confirm").value;
+
+      if (pass !== confirm) {
+        showStatus("Passwords do not match. Please re-enter.");
+        return;
+      }
+
+      let users = [];
+      try { users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); } catch { users = []; }
+      if (!Array.isArray(users)) users = [];
+
+      const exists = users.some((u) => u.email === email);
+      if (exists) {
+        showStatus("An account with this email already exists. Please log in.");
+        return;
+      }
+
+      users.push({ name, email, phone, pass });
+      try {
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        localStorage.setItem(MEMBER_KEY, JSON.stringify({ name, email, provider: "email" }));
+      } catch {}
+      signupForm.reset();
+      renderAuthState();
+    });
+  }
+
+  if (loginForm) {
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearStatus();
+      const email = document.getElementById("cb-login-email").value.trim().toLowerCase();
+      const pass = document.getElementById("cb-login-password").value;
+
+      let users = [];
+      try { users = JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); } catch { users = []; }
+      const found = Array.isArray(users) ? users.find((u) => u.email === email) : null;
+
+      if (found && found.pass !== pass) {
+        showStatus("Incorrect password for this account.");
+        return;
+      }
+
+      const name = found ? found.name : email.split("@")[0];
+      try { localStorage.setItem(MEMBER_KEY, JSON.stringify({ name, email, provider: "email" })); } catch {}
+      loginForm.reset();
+      renderAuthState();
+    });
+  }
+
+  if (signOutBtn) {
+    signOutBtn.addEventListener("click", () => {
+      try { localStorage.removeItem(MEMBER_KEY); } catch {}
+      renderAuthState();
+    });
+  }
+
+  renderAuthState();
 }

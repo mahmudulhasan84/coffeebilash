@@ -2968,3 +2968,217 @@ html[lang="bn"] body {
   height: 100%;
   min-height: 220px;
 }
+
+/* =========================================================
+   MEMBER LOGIN & CREATE ACCOUNT PAGE (login.html)
+   ========================================================= */
+.cb-auth-wrap {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.cb-auth-card {
+  background: #FFFDF5;
+  border: 1px solid rgba(139, 69, 19, 0.18);
+  border-radius: 22px;
+  padding: 1.75rem;
+  box-shadow: 0 20px 44px rgba(62, 39, 35, 0.1);
+}
+
+@media (min-width: 600px) {
+  .cb-auth-card {
+    padding: 2.25rem;
+  }
+}
+
+.cb-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  background: rgba(139, 69, 19, 0.08);
+  padding: 0.35rem;
+  border-radius: 999px;
+  margin-bottom: 1.35rem;
+}
+
+.cb-auth-tab {
+  border: 0;
+  background: transparent;
+  color: #3E2723;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 700;
+  padding: 0.65rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cb-auth-tab.active {
+  background: #3E2723;
+  color: #FFF8DC;
+  box-shadow: 0 6px 16px rgba(62, 39, 35, 0.2);
+}
+
+.cb-google-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.82rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(62, 39, 35, 0.18);
+  background: #FFFFFF;
+  color: #2B211E;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(62, 39, 35, 0.06);
+}
+
+.cb-google-btn:hover {
+  border-color: #8B4513;
+  background: #FFF9EC;
+  transform: translateY(-1px);
+}
+
+.cb-auth-divider {
+  position: relative;
+  text-align: center;
+  margin: 1.25rem 0;
+}
+
+.cb-auth-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(139, 69, 19, 0.18);
+}
+
+.cb-auth-divider-text {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.8rem;
+  background: #FFFDF5;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.cb-auth-status {
+  padding: 0.72rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  background: rgba(183, 28, 28, 0.08);
+  color: #B71C1C;
+  border: 1px solid rgba(183, 28, 28, 0.22);
+}
+
+.cb-auth-status.is-success {
+  background: rgba(37, 211, 102, 0.12);
+  color: #146C43;
+  border-color: rgba(20, 108, 67, 0.25);
+}
+
+.cb-auth-form .cb-auth-submit {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.cb-auth-switch-note {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.cb-auth-inline-link {
+  border: 0;
+  background: transparent;
+  color: #8B4513;
+  font-weight: 700;
+  font-family: var(--font-body);
+  cursor: pointer;
+  padding: 0 0.25rem;
+  text-decoration: underline;
+}
+
+.cb-auth-member {
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+.cb-member-avatar {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 0.9rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3E2723 0%, #8B4513 100%);
+  color: #FFF8DC;
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(62, 39, 35, 0.18);
+}
+
+.cb-member-email {
+  color: var(--color-text-muted);
+  font-size: 0.94rem;
+  margin-top: 0.25rem;
+}
+
+.cb-member-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 1.1rem 0 1.5rem;
+}
+
+.cb-member-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(139, 69, 19, 0.1);
+  color: #3E2723;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.cb-member-pill--gold {
+  background: #3E2723;
+  color: #FFD580;
+}
+
+.cb-member-actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cb-auth-signout-btn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(139, 69, 19, 0.3);
+  background: transparent;
+  color: #3E2723;
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cb-auth-signout-btn:hover {
+  background: rgba(139, 69, 19, 0.08);
+}
