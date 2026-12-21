@@ -1108,64 +1108,109 @@
       text-decoration: line-through;
     }
 
-    /* 8. Section 5: Parallax "What's in Our Brew?" */
+    /* 8. Section 5: Full-Bleed Dhaka Café Story Showcase */
     .cb-parallax-section {
       position: relative;
-      padding: 4.25rem 0;
-      background: var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-logo-watermark), var(--cb-bean-pattern), linear-gradient(180deg, #FFF8DC 0%, #F7E8C8 100%);
-      background-size: 76px 76px, 66px 66px, 70px 70px, 62px 62px, 100% 540px, 100% 100%;
-      background-position: 18% 72%, 82% 24%, 7% 34%, 92% 78%, center top, center;
-      background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat-y, no-repeat;
+      padding: 4.5rem 0;
+      background: #1C110D;
       overflow: hidden;
-      text-align: center;
+      z-index: 5;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+    }
+    .cb-story-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 24% center;
+      z-index: 0;
+      transform: scale(1.03);
+      will-change: transform;
+    }
+    .cb-story-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(20, 12, 9, 0.45) 0%, rgba(20, 12, 9, 0.78) 55%, rgba(20, 12, 9, 0.9) 100%);
     }
     .cb-parallax-title {
       position: relative;
       z-index: 3;
-      max-width: 780px;
+      max-width: 520px;
       margin: 0 auto;
+      text-align: left;
+      padding: 1.65rem;
+      border-radius: 22px;
+      background: rgba(24, 14, 11, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 213, 128, 0.24);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.38);
+    }
+    .cb-parallax-title .cb-chapter-kicker {
+      color: #FFD580;
+      background: rgba(255, 213, 128, 0.12);
+      border-color: rgba(255, 213, 128, 0.28);
+      margin-bottom: 0.9rem;
     }
     .cb-parallax-title h2 {
-      font-size: clamp(1.85rem, 6vw, 4rem);
-      color: #3E2723;
-      line-height: 1.15;
-      margin-bottom: 1rem;
+      font-size: clamp(1.75rem, 4.4vw, 2.85rem);
+      color: #FFF8DC;
+      line-height: 1.14;
+      margin-bottom: 0.85rem;
     }
     .cb-parallax-title p {
-      font-size: clamp(0.95rem, 2.6vw, 1.08rem);
-      color: #2C3E50;
-      max-width: 540px;
-      margin: 0 auto 1.65rem;
+      font-size: clamp(0.94rem, 2.2vw, 1.04rem);
+      color: rgba(255, 248, 220, 0.86);
+      line-height: 1.68;
+      margin: 0 0 1.25rem;
     }
-    .cb-float-item {
-      position: absolute;
-      pointer-events: none;
-      user-select: none;
+    .cb-story-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.45rem;
     }
-    .cb-float-bean {
-      width: 38px !important;
-      height: 38px !important;
-      opacity: 0.42;
-      filter: drop-shadow(0 10px 14px rgba(62, 39, 35, 0.18));
+    .cb-story-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #FFD580;
+      background: rgba(255, 248, 220, 0.09);
+      border: 1px solid rgba(255, 213, 128, 0.24);
     }
-    .cb-float-blur {
-      filter: blur(2.5px) drop-shadow(0 8px 12px rgba(62, 39, 35, 0.14));
-      opacity: 0.35;
+    .cb-parallax-title .cb-pill-cta {
+      background: #FFFDF5;
+      color: #3E2723;
+      border-color: rgba(255, 253, 245, 0.9);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
     }
-    @media (min-width: 768px) {
+    .cb-parallax-title .cb-pill-cta:hover {
+      background: #8B4513;
+      color: #FFF8DC;
+      border-color: #FFD580;
+    }
+    @media (min-width: 901px) {
       .cb-parallax-section {
-        padding: 7rem 0;
+        padding: 6.5rem 0;
+        min-height: 580px;
       }
-      .cb-parallax-title p {
-        margin-bottom: 2rem;
+      .cb-story-bg {
+        object-position: left center;
       }
-      .cb-float-bean {
-        width: 58px !important;
-        height: 58px !important;
-        opacity: 1;
+      .cb-story-scrim {
+        background: linear-gradient(90deg, rgba(18, 10, 8, 0.06) 0%, rgba(18, 10, 8, 0.22) 44%, rgba(18, 10, 8, 0.78) 74%, rgba(18, 10, 8, 0.9) 100%);
       }
-      .cb-float-blur {
-        opacity: 0.72;
+      .cb-parallax-title {
+        margin: 0 0 0 auto;
+        padding: 2.2rem 2.35rem;
       }
     }
 
@@ -1956,42 +2001,28 @@
           </div>
         </div>
       </div>
-
-      <div class="cb-ring-bottom-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" focusable="false">
-          <path fill="#FFF8DC" d="M0,0 L1440,0 L1440,34 C1210,148 970,156 690,72 C425,-8 215,18 0,92 Z"></path>
-        </svg>
-      </div>
     </section>
 
-    <!-- 5. Multi-Depth Parallax Ingredients Section ("What's in Our Brew?") -->
+    <!-- 5. Full-Bleed Dhaka Café Story Showcase -->
     <section class="cb-parallax-section" id="ingredients-parallax">
-      <!-- Floating Coffee Beans (Sharp Foreground + Blurred Background) -->
-      <svg class="cb-float-item cb-float-bean" data-speed="-75" style="top:14%; left:9%;" viewBox="0 0 64 64" aria-hidden="true">
-        <ellipse cx="32" cy="32" rx="20" ry="26" transform="rotate(-25 32 32)" fill="#4E2A1E"/>
-        <path d="M22 14 C32 26, 30 38, 42 50" stroke="#D4A373" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
-      <svg class="cb-float-item cb-float-bean cb-float-blur" data-speed="55" style="top:20%; right:11%; width:46px;" viewBox="0 0 64 64" aria-hidden="true">
-        <ellipse cx="32" cy="32" rx="20" ry="26" transform="rotate(20 32 32)" fill="#6E360E"/>
-        <path d="M22 14 C32 26, 30 38, 42 50" stroke="#FFF8DC" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
-      <svg class="cb-float-item cb-float-bean" data-speed="-95" style="bottom:16%; right:14%; width:64px;" viewBox="0 0 64 64" aria-hidden="true">
-        <ellipse cx="32" cy="32" rx="20" ry="26" transform="rotate(35 32 32)" fill="#3E2723"/>
-        <path d="M22 14 C32 26, 30 38, 42 50" stroke="#D4A373" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
-      <svg class="cb-float-item cb-float-bean cb-float-blur" data-speed="65" style="bottom:18%; left:14%; width:50px;" viewBox="0 0 64 64" aria-hidden="true">
-        <ellipse cx="32" cy="32" rx="20" ry="26" transform="rotate(-40 32 32)" fill="#8B4513"/>
-        <path d="M22 14 C32 26, 30 38, 42 50" stroke="#FFF8DC" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
+      <img src="images/story-dhaka-cafe.jpg" alt="CoffeeBilash Dhaka Artisan Café Interior" class="cb-story-bg" loading="lazy" decoding="async">
+      <div class="cb-story-scrim" aria-hidden="true"></div>
 
-      <div class="container cb-parallax-title">
-        <span class="cb-chapter-kicker">What's in Your Cup?</span>
-        <h2>100% Single-Origin &amp; Scratch-Baked Goodness</h2>
-        <p>No artificial syrups, no shortcuts—just ethically sourced Arabica beans, Madagascar vanilla, Ceylon cinnamon, and cultured French butter.</p>
-        <a href="about.html" class="cb-pill-cta">
-          <span>Know Our Story</span>
-          <span class="cb-pill-cta-badge" aria-hidden="true">&rarr;</span>
-        </a>
+      <div class="container">
+        <div class="cb-parallax-title">
+          <span class="cb-chapter-kicker">Dhaka's Artisan Roastery • Since 2018</span>
+          <h2>Every Cup Holds a Quiet Dhaka Story</h2>
+          <p>From a single pour-over counter in Gulshan to Dhaka's favorite evening adda—discover the beans, the bakers, and the warmth behind CoffeeBilash.</p>
+          <div class="cb-story-pills">
+            <span class="cb-story-pill">Since 2018</span>
+            <span class="cb-story-pill">100% Single-Origin</span>
+            <span class="cb-story-pill">4 Dhaka Lounges</span>
+          </div>
+          <a href="about.html#our-story" class="cb-pill-cta">
+            <span>Know Our Story</span>
+            <span class="cb-pill-cta-badge" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
       </div>
     </section>
 
