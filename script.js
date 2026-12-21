@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initBranchMap();
   initContactBranches();
   initAuthPage();
+  initSharedOfferCountdown();
 });
 
 /**
@@ -795,7 +796,9 @@ function initLanguageSwitcher() {
     "Don't have an account?": "অ্যাকাউন্ট নেই?",
     "Already have an account?": "ইতিমধ্যে অ্যাকাউন্ট আছে?",
     "Explore Menu": "মেনু দেখুন",
-    "Sign Out": "সাইন আউট"
+    "Sign Out": "সাইন আউট",
+    "Special Offers": "স্পেশাল অফার",
+    "Exclusive CoffeeBilash discounts and freshly brewed combos available for a limited time.": "সীমিত সময়ের জন্য কফিবিলাশের বিশেষ ছাড় এবং সদ্য তৈরি কম্বো অফারসমূহ।"
   };
 
   function applyLanguage(lang) {
@@ -879,7 +882,8 @@ function initLanguageSwitcher() {
       ".cb-auth-note-label",
       ".cb-auth-note-label-login",
       ".cb-auth-inline-link",
-      ".cb-auth-signout-btn"
+      ".cb-auth-signout-btn",
+      ".cb-offer-page-bar h3"
     ];
 
     document.querySelectorAll(selectors.join(",")).forEach((el) => {
@@ -1260,4 +1264,36 @@ function initAuthPage() {
   }
 
   renderAuthState();
+}
+
+function initSharedOfferCountdown() {
+  const hoursEl = document.getElementById("cb-cd-hours");
+  const minsEl = document.getElementById("cb-cd-mins");
+  const secsEl = document.getElementById("cb-cd-secs");
+  if (!hoursEl || !minsEl || !secsEl || hoursEl.dataset.cbTimerActive === "1") return;
+  hoursEl.dataset.cbTimerActive = "1";
+
+  const DURATION_MS = (14 * 3600 + 35 * 60 + 40) * 1000;
+  const STORAGE_KEY = "coffeebilash_offer_end";
+  let endTime = 0;
+  try { endTime = Number(localStorage.getItem(STORAGE_KEY) || 0); } catch { endTime = 0; }
+  if (!endTime || endTime <= Date.now()) {
+    endTime = Date.now() + DURATION_MS;
+    try { localStorage.setItem(STORAGE_KEY, String(endTime)); } catch {}
+  }
+
+  function tick() {
+    let diff = endTime - Date.now();
+    if (diff <= 0) {
+      endTime = Date.now() + DURATION_MS;
+      diff = DURATION_MS;
+      try { localStorage.setItem(STORAGE_KEY, String(endTime)); } catch {}
+    }
+    const totalSec = Math.floor(diff / 1000);
+    hoursEl.textContent = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+    minsEl.textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+    secsEl.textContent = String(totalSec % 60).padStart(2, "0");
+  }
+  tick();
+  setInterval(tick, 1000);
 }
