@@ -798,6 +798,7 @@ function initLanguageSwitcher() {
     "Explore Menu": "মেনু দেখুন",
     "Sign Out": "সাইন আউট",
     "Special Offers": "স্পেশাল অফার",
+    "Deals & Combos": "বিশেষ ডিলস ও কম্বো",
     "Exclusive CoffeeBilash discounts and freshly brewed combos available for a limited time.": "সীমিত সময়ের জন্য কফিবিলাশের বিশেষ ছাড় এবং সদ্য তৈরি কম্বো অফারসমূহ।"
   };
 

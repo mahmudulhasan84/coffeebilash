@@ -3237,6 +3237,11 @@ html[lang="bn"] body {
   color: #FFD580;
 }
 
+.cb-offers-single-line-title {
+  max-width: none !important;
+  white-space: nowrap;
+}
+
 .cb-offers-page-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -3261,9 +3266,8 @@ html[lang="bn"] body {
   .cb-offer-page-card {
     grid-column: span 2;
   }
-  .cb-offer-page-card--wide,
-  .cb-offers-page-grid > .cb-offer-page-card:nth-child(4),
-  .cb-offers-page-grid > .cb-offer-page-card:nth-child(5) {
+  .cb-offers-page-grid > .cb-offer-page-card:nth-child(1),
+  .cb-offers-page-grid > .cb-offer-page-card:nth-child(2) {
     grid-column: span 3;
   }
 }
