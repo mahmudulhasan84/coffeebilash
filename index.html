@@ -1043,40 +1043,67 @@
     }
     .cb-offer-badge {
       position: absolute;
-      top: 0.9rem;
-      left: 0.9rem;
+      top: 0.7rem;
+      left: 0.7rem;
       z-index: 3;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.38rem 0.78rem;
+      gap: 0.25rem;
+      padding: 0.22rem 0.55rem;
       border-radius: 999px;
       background: linear-gradient(135deg, #D84315 0%, #B71C1C 100%);
       color: #FFFDF5;
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      box-shadow: 0 8px 18px rgba(183, 28, 28, 0.38);
-      border: 1px solid rgba(255, 248, 220, 0.35);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(183, 28, 28, 0.32);
+      border: 1px solid rgba(255, 248, 220, 0.32);
     }
     .cb-offer-badge svg {
-      width: 15px;
-      height: 15px;
+      width: 11px;
+      height: 11px;
       flex-shrink: 0;
     }
-    .cb-offer-price-row {
+    #special-offers .cb-bento-scrim {
+      background: linear-gradient(180deg, rgba(38, 22, 19, 0.02) 55%, rgba(28, 15, 12, 0.72) 100%);
+    }
+    #special-offers .cb-bento-content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: auto;
+      padding: 0.65rem 1rem;
       display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: rgba(28, 15, 12, 0.74);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-top: 1px solid rgba(255, 248, 220, 0.14);
+    }
+    #special-offers .cb-bento-content h3 {
+      font-size: 0.98rem;
+      line-height: 1.25;
+      margin: 0;
+      color: #FFF8DC;
+    }
+    .cb-offer-price-row {
+      display: inline-flex;
       align-items: baseline;
-      gap: 0.55rem;
-      margin-top: 0.45rem;
+      gap: 0.4rem;
+      margin-top: 0;
+      flex-shrink: 0;
     }
     .cb-offer-now {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: #FFD580;
     }
     .cb-offer-old {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       color: rgba(255, 248, 220, 0.65);
       text-decoration: line-through;
     }
@@ -1808,9 +1835,7 @@
       </div>
       <div class="container">
         <div class="section-header">
-          <span class="cb-chapter-kicker">Limited-Time Special Offers</span>
           <h2>Freshly Brewed Deals &amp; Combos</h2>
-          <p>Handpicked CoffeeBilash favorites at exclusive discounts before the timer runs out.</p>
           <div class="cb-offer-countdown" id="cb-offer-countdown" aria-live="polite">
             <span class="cb-offer-timer-label">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1843,7 +1868,6 @@
             <span class="cb-bento-plus" aria-hidden="true">+</span>
             <div class="cb-bento-content">
               <h3>Salted Caramel Velvet Latte</h3>
-              <span>Rich single-origin espresso with caramelized cream</span>
               <div class="cb-offer-price-row">
                 <strong class="cb-offer-now">&#2547;210</strong>
                 <span class="cb-offer-old">&#2547;350</span>
@@ -1864,7 +1888,6 @@
             <span class="cb-bento-plus" aria-hidden="true">+</span>
             <div class="cb-bento-content">
               <h3>18-Hour Nitro Cold Brew</h3>
-              <span>Slow-steeped over crystal ice with velvety crema</span>
               <div class="cb-offer-price-row">
                 <strong class="cb-offer-now">&#2547;240</strong>
                 <span class="cb-offer-old">&#2547;320</span>
@@ -1885,7 +1908,6 @@
             <span class="cb-bento-plus" aria-hidden="true">+</span>
             <div class="cb-bento-content">
               <h3>Croissant &amp; Cappuccino Duo</h3>
-              <span>Flaky golden butter croissant paired with hot espresso</span>
               <div class="cb-offer-price-row">
                 <strong class="cb-offer-now">&#2547;315</strong>
                 <span class="cb-offer-old">&#2547;450</span>
@@ -1906,7 +1928,6 @@
             <span class="cb-bento-plus" aria-hidden="true">+</span>
             <div class="cb-bento-content">
               <h3>Blueberry Muffin &amp; Roll Box</h3>
-              <span>Warm cinnamon glaze &amp; wild blueberry bakery pair</span>
               <div class="cb-offer-price-row">
                 <strong class="cb-offer-now">&#2547;280</strong>
                 <span class="cb-offer-old">&#2547;350</span>
@@ -1927,7 +1948,6 @@
             <span class="cb-bento-plus" aria-hidden="true">+</span>
             <div class="cb-bento-content">
               <h3>Grand Morning Tasting Platter</h3>
-              <span>Two signature lattes with assorted artisan pastries</span>
               <div class="cb-offer-price-row">
                 <strong class="cb-offer-now">&#2547;520</strong>
                 <span class="cb-offer-old">&#2547;800</span>
