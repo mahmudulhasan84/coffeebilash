@@ -3466,3 +3466,53 @@ html[lang="bn"] body {
   color: #6F370F;
   transform: translateX(4px);
 }
+
+/* =========================================================
+   UNIQUE PRODUCT CARD HOVER IMAGE IRIS REVEAL
+   ========================================================= */
+.sig-img-wrap img,
+.menu-card-media img,
+.cb-bento-card img,
+.cb-offer-page-card img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.cb-img-hover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(1.1);
+  clip-path: circle(0% at 88% 18%);
+  transition: clip-path 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease !important;
+  pointer-events: none;
+}
+
+.sig-card:hover .cb-img-primary,
+.menu-card:hover .cb-img-primary,
+.cb-bento-card:hover .cb-img-primary,
+.cb-offer-page-card:hover .cb-img-primary {
+  transform: scale(1.08);
+}
+
+.sig-card:hover .cb-img-hover,
+.sig-card:focus-within .cb-img-hover,
+.menu-card:hover .cb-img-hover,
+.menu-card:focus-within .cb-img-hover,
+.cb-bento-card:hover .cb-img-hover,
+.cb-bento-card:focus-within .cb-img-hover,
+.cb-offer-page-card:hover .cb-img-hover,
+.cb-offer-page-card:focus-within .cb-img-hover {
+  opacity: 1;
+  transform: scale(1);
+  clip-path: circle(150% at 88% 18%);
+}
+
+.menu-badge,
+.cb-offer-badge,
+.cb-bento-plus {
+  z-index: 4;
+}
