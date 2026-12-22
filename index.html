@@ -1283,24 +1283,45 @@
       .cb-collage-item--pastry .cb-collage-frame img {
         aspect-ratio: 4 / 3;
       }
-      .cb-collage-sticker {
+      .cb-collage-logo-wm {
         position: absolute;
-        display: block;
-        z-index: 4;
         pointer-events: none;
-        filter: drop-shadow(0 12px 20px rgba(44, 29, 24, 0.16));
+        user-select: none;
+        z-index: 1;
+        opacity: 0.22;
+        filter: drop-shadow(0 6px 14px rgba(44, 29, 24, 0.08));
       }
-      .cb-collage-sticker--cup {
-        top: 22px;
-        left: 23%;
-        width: 84px;
-        transform: rotate(-8deg);
+      .cb-collage-logo-wm--cup {
+        top: 26px;
+        left: 24%;
+        width: 78px;
+        transform: rotate(-10deg);
       }
-      .cb-collage-sticker--seal {
-        bottom: 12px;
-        left: 33%;
-        width: 112px;
-        transform: rotate(7deg);
+      .cb-collage-logo-wm--bl {
+        bottom: 42px;
+        left: 11%;
+        width: 68px;
+        transform: rotate(12deg);
+        opacity: 0.18;
+      }
+      .cb-collage-logo-wm--mr {
+        top: 44%;
+        right: 8%;
+        width: 74px;
+        transform: rotate(-14deg);
+        opacity: 0.18;
+      }
+      .cb-collage-logo-wm--bc {
+        bottom: 28px;
+        left: 44%;
+        width: 62px;
+        transform: rotate(8deg);
+        opacity: 0.16;
+      }
+    }
+    @media (max-width: 959px) {
+      .cb-collage-logo-wm {
+        display: none;
       }
     }
 
@@ -2139,34 +2160,11 @@
           </a>
         </div>
 
-        <!-- Floating Cutout Stickers (Desktop) -->
-        <svg class="cb-collage-sticker cb-collage-sticker--cup" viewBox="0 0 100 100" aria-hidden="true">
-          <defs>
-            <linearGradient id="cb-holo" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#D7ECE8"/>
-              <stop offset="50%" stop-color="#F6E6D4"/>
-              <stop offset="100%" stop-color="#D6DEEE"/>
-            </linearGradient>
-          </defs>
-          <circle cx="50" cy="52" r="38" fill="url(#cb-holo)" stroke="#FFFDF5" stroke-width="4"/>
-          <path d="M30 44 H66 L61 68 C60 73, 36 73, 35 68 Z" fill="#231814"/>
-          <path d="M65 48 C73 48, 73 61, 63 62" fill="none" stroke="#231814" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M41 34 C38 26, 46 24, 44 16 M53 34 C50 26, 58 24, 56 16" fill="none" stroke="#8B4513" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-
-        <svg class="cb-collage-sticker cb-collage-sticker--seal" viewBox="0 0 120 120" aria-hidden="true">
-          <defs>
-            <linearGradient id="cb-holo-seal" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#B9D7D0"/>
-              <stop offset="45%" stop-color="#E8D7EA"/>
-              <stop offset="100%" stop-color="#F7E5BD"/>
-            </linearGradient>
-          </defs>
-          <circle cx="60" cy="60" r="52" fill="url(#cb-holo-seal)" stroke="#FFFDF5" stroke-width="4"/>
-          <circle cx="60" cy="60" r="42" fill="none" stroke="#2C221E" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <text x="60" y="54" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#2C221E">DHAKA</text>
-          <text x="60" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="700" fill="#8B4513">ROASTERY</text>
-        </svg>
+        <!-- CoffeeBilash Background Logo Watermarks -->
+        <img src="images/cb-monogram-watermark.png" alt="" aria-hidden="true" class="cb-collage-logo-wm cb-collage-logo-wm--cup">
+        <img src="images/cb-monogram-watermark.png" alt="" aria-hidden="true" class="cb-collage-logo-wm cb-collage-logo-wm--bl">
+        <img src="images/cb-monogram-watermark.png" alt="" aria-hidden="true" class="cb-collage-logo-wm cb-collage-logo-wm--mr">
+        <img src="images/cb-monogram-watermark.png" alt="" aria-hidden="true" class="cb-collage-logo-wm cb-collage-logo-wm--bc">
 
         <!-- Framed Editorial Collage Cards -->
         <div class="cb-collage-cards-mobile">
