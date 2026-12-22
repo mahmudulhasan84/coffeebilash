@@ -3888,3 +3888,51 @@ html[lang="bn"] body {
   color: inherit;
   display: block;
 }
+
+.cb-view-more-wrap {
+  margin-top: 2.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.cb-view-more-btn {
+  position: relative;
+  overflow: hidden;
+  animation: cbViewMoreFloat 3.2s ease-in-out infinite;
+}
+
+.cb-view-more-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 248, 220, 0.45) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  animation: cbViewMoreShine 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.cb-view-more-btn .cb-gallery-menu-btn-arrow {
+  animation: cbViewMoreArrow 1.8s ease-in-out infinite;
+}
+
+.cb-view-more-btn:hover {
+  animation-play-state: paused;
+}
+
+@keyframes cbViewMoreFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes cbViewMoreShine {
+  0%, 55% { left: -120%; }
+  100% { left: 160%; }
+}
+
+@keyframes cbViewMoreArrow {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(4px); }
+}

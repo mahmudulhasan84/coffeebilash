@@ -849,7 +849,8 @@ function initLanguageSwitcher() {
     "Your Name": "আপনার নাম",
     "Your Review": "আপনার রিভিউ",
     "Submit Feedback": "মতামত জমা দিন",
-    "You May Also Love": "আপনার আরও পছন্দ হতে পারে"
+    "You May Also Love": "আপনার আরও পছন্দ হতে পারে",
+    "View More": "আরও দেখুন"
   };
 
   function applyLanguage(lang) {
