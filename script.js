@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initAuthPage();
   initSharedOfferCountdown();
   initGalleryHoverVideos();
+  initProductDetailPage();
 });
 
 /**
@@ -836,7 +837,19 @@ function initLanguageSwitcher() {
     "Warm Glaze": "উষ্ণ গ্লেজ",
     "Chef's Pick": "শেফের পছন্দ",
     "Tea Pairing": "চায়ের সাথে জুটি",
-    "Seasonal": "সিজনাল"
+    "Seasonal": "সিজনাল",
+    "← Back to Menu": "← মেনুতে ফিরে যান",
+    "Ingredients & Craft": "উপকরণ ও তৈরি পদ্ধতি",
+    "Serving & Portion": "পরিবেশন ও পরিমাণ",
+    "Best Paired With": "সেরা জুটি",
+    "+ Add to Order Tray": "+ অর্ডার ট্রে-তে যোগ করুন",
+    "Ratings & Guest Feedback": "রেটিং ও অতিথিদের মতামত",
+    "Share Your Feedback": "আপনার মতামত দিন",
+    "Your Rating": "আপনার রেটিং",
+    "Your Name": "আপনার নাম",
+    "Your Review": "আপনার রিভিউ",
+    "Submit Feedback": "মতামত জমা দিন",
+    "You May Also Love": "আপনার আরও পছন্দ হতে পারে"
   };
 
   function applyLanguage(lang) {
@@ -927,7 +940,13 @@ function initLanguageSwitcher() {
       ".menu-card h3",
       ".menu-badge",
       ".filter-btn",
-      ".category-title"
+      ".category-title",
+      ".cb-product-cat",
+      ".cb-prod-spec .info-label",
+      ".cb-prod-tray-btn",
+      ".cb-reviews-head h2",
+      ".cb-review-form-card h3",
+      ".cb-related-section h2"
     ];
 
     document.querySelectorAll(selectors.join(",")).forEach((el) => {
@@ -1369,4 +1388,407 @@ function initGalleryHoverVideos() {
     item.addEventListener("focusin", startPreview);
     item.addEventListener("focusout", stopPreview);
   });
+}
+
+function initProductDetailPage() {
+  const titleEl = document.getElementById("cb-prod-title");
+  if (!titleEl) return;
+
+  const PRODUCTS = {
+    espresso: {
+      slug: "espresso",
+      name: "Espresso",
+      cat: "Drinks",
+      badge: "House Roast",
+      price: 220,
+      img: "images/spotlight-velvet-espresso.jpg",
+      altImg: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=85",
+      desc: "A bold, syrupy double shot pulled at 9 bars from our medium-dark single-origin Arabica roast, finished with a rich hazelnut crema.",
+      ingredients: "100% Single-Origin Arabica Beans, Filtered Soft Water",
+      portion: "Double Shot (60 ml) • Served Hot",
+      pairing: "Croissant or Chocolate Chip Cookie",
+      reviews: [
+        { name: "Tanvir Hasan", stars: 5, text: "Thick golden crema and zero bitterness. Easily the cleanest espresso shot in Dhaka." },
+        { name: "Nadia Karim", stars: 5, text: "Rich dark chocolate notes right from the first sip. My daily morning ritual." }
+      ]
+    },
+    latte: {
+      slug: "latte",
+      name: "Latte",
+      cat: "Drinks",
+      badge: "Best Seller",
+      price: 320,
+      img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=85",
+      altImg: "https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=85",
+      desc: "Double-shot house espresso folded into silky micro-foamed milk, naturally sweet and topped with hand-poured latte art.",
+      ingredients: "Double Espresso, Steamed Whole Milk (Oat/Almond optional)",
+      portion: "Regular Cup (240 ml) • Hot",
+      pairing: "Butter Croissant or Blueberry Muffin",
+      reviews: [
+        { name: "Farhan Ahmed", stars: 5, text: "Velvety texture and balanced espresso strength. Never watery or overly sweet." },
+        { name: "Samira Rahman", stars: 5, text: "Smooth, creamy, and stays warm till the last drop. Best paired with a warm croissant." }
+      ]
+    },
+    cappuccino: {
+      slug: "cappuccino",
+      name: "Cappuccino",
+      cat: "Drinks",
+      badge: "Classic",
+      price: 300,
+      img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=85",
+      altImg: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=85",
+      desc: "Equal harmony of bold espresso, steamed milk, and thick cloud-like microfoam finished with a light dusting of Belgian cocoa.",
+      ingredients: "Double Espresso, Steamed Milk, Thick Microfoam, Cocoa Dust",
+      portion: "Classic Ceramic Cup (180 ml)",
+      pairing: "Cinnamon Roll or Scone",
+      reviews: [
+        { name: "Rafiq Islam", stars: 5, text: "Proper Italian ratio—dense foam and strong coffee punch underneath." },
+        { name: "Meher Afroze", stars: 4, text: "Love the subtle cocoa aroma on top of the foam. Great afternoon pick-me-up." }
+      ]
+    },
+    "hot-chocolate": {
+      slug: "hot-chocolate",
+      name: "Hot Chocolate",
+      cat: "Drinks",
+      badge: "Belgian Cocoa",
+      price: 310,
+      img: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&q=85",
+      altImg: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=85",
+      desc: "70% Belgian dark chocolate melted directly into velvety steamed milk with a hint of Madagascar vanilla—decadent, glossy, and comforting.",
+      ingredients: "70% Belgian Dark Couverture, Whole Milk, Madagascar Vanilla",
+      portion: "Large Mug (260 ml) • Hot",
+      pairing: "Croissant or Chocolate Chip Cookie",
+      reviews: [
+        { name: "Zarin Tasnim", stars: 5, text: "Real melted chocolate instead of powder—you can taste the difference immediately!" },
+        { name: "Aryan Chowdhury", stars: 5, text: "Rich without being cloying. Absolute comfort on a rainy Dhaka evening." }
+      ]
+    },
+    "iced-coffee": {
+      slug: "iced-coffee",
+      name: "Iced Coffee",
+      cat: "Drinks",
+      badge: "Iced Classic",
+      price: 290,
+      img: "images/spotlight-slow-cold-brew.jpg",
+      altImg: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=85",
+      desc: "18-hour slow-steeped cold brew poured over crystal ice with a splash of chilled cream for a crisp, naturally sweet finish.",
+      ingredients: "18-Hour Cold Brew Concentrate, Crystal Ice, Chilled Cream",
+      portion: "Tall Glass (320 ml) • Iced",
+      pairing: "Danish Pastry or Blueberry Muffin",
+      reviews: [
+        { name: "Nabil Hossain", stars: 5, text: "Super smooth and refreshing with zero sourness. Beats regular iced americano easily." },
+        { name: "Tasfia Noor", stars: 5, text: "Strong caffeine kick and super clean taste, ideal for warm afternoons." }
+      ]
+    },
+    "chai-latte": {
+      slug: "chai-latte",
+      name: "Chai Latte",
+      cat: "Drinks",
+      badge: "Spiced Blend",
+      price: 280,
+      img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=85",
+      altImg: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=800&q=85",
+      desc: "Whole-leaf Sylheti black tea simmered with crushed green cardamom, Ceylon cinnamon, ginger, and creamy steamed milk.",
+      ingredients: "Sylheti Black Tea, Green Cardamom, Ceylon Cinnamon, Ginger, Milk",
+      portion: "Warm Cup (240 ml)",
+      pairing: "Scone or Cinnamon Roll",
+      reviews: [
+        { name: "Anika Tabassum", stars: 5, text: "Fragrant whole spices and creamy foam—feels cozy and refined at the same time." },
+        { name: "Imran Kabir", stars: 4, text: "Great balance of cardamom and tea body without overpowering sweetness." }
+      ]
+    },
+    croissant: {
+      slug: "croissant",
+      name: "Croissant",
+      cat: "Pastries",
+      badge: "6AM Fresh",
+      price: 240,
+      img: "images/spotlight-butter-croissant.jpg",
+      altImg: "https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=800&q=85",
+      desc: "Hand-laminated 27-layer pastry made with cultured French butter, baked at 6 AM daily for a shattering golden crust and honeycomb crumb.",
+      ingredients: "French Cultured Butter, Unbleached Pastry Flour, Sea Salt, Milk",
+      portion: "1 Large Freshly Baked Croissant (~95 g)",
+      pairing: "Latte or Espresso",
+      reviews: [
+        { name: "Sadia Islam", stars: 5, text: "Real honeycomb layers inside and crisp flaky crust outside. Best croissant in town." },
+        { name: "Tariq Mahmud", stars: 5, text: "Warm, buttery, and light—melts in your mouth with a morning latte." }
+      ]
+    },
+    "blueberry-muffin": {
+      slug: "blueberry-muffin",
+      name: "Blueberry Muffin",
+      cat: "Pastries",
+      badge: "House Favorite",
+      price: 260,
+      img: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=800&q=85",
+      altImg: "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=800&q=85",
+      desc: "Tender buttermilk crumb packed with bursting wild blueberries and crowned with a crunchy brown-sugar cinnamon streusel.",
+      ingredients: "Wild Blueberries, Buttermilk, Farm Eggs, Cinnamon Streusel",
+      portion: "1 Bakery Muffin (~125 g)",
+      pairing: "Iced Coffee or Latte",
+      reviews: [
+        { name: "Maliha Chowdhury", stars: 5, text: "Loaded with juicy blueberries and that crunchy cinnamon top is addictive!" },
+        { name: "Shafiqul Alam", stars: 4, text: "Soft, moist, and not overly sugary. Goes wonderfully with cold brew." }
+      ]
+    },
+    "cinnamon-roll": {
+      slug: "cinnamon-roll",
+      name: "Cinnamon Roll",
+      cat: "Pastries",
+      badge: "Warm Glaze",
+      price: 280,
+      img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85",
+      altImg: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=800&q=85",
+      desc: "Pillow-soft brioche dough spiraled with fragrant Ceylon cinnamon brown sugar and draped in warm vanilla cream cheese glaze.",
+      ingredients: "Brioche Dough, Ceylon Cinnamon, Brown Sugar, Cream Cheese Glaze",
+      portion: "1 Warm Spiral Roll (~140 g)",
+      pairing: "Cappuccino or Chai Latte",
+      reviews: [
+        { name: "Raisa Nawar", stars: 5, text: "So fluffy and aromatic! The cream cheese glaze ties everything together." },
+        { name: "Kazi Fahim", stars: 5, text: "Best served warm alongside a hot cappuccino." }
+      ]
+    },
+    "chocolate-chip-cookie": {
+      slug: "chocolate-chip-cookie",
+      name: "Chocolate Chip Cookie",
+      cat: "Pastries",
+      badge: "Chef's Pick",
+      price: 190,
+      img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=85",
+      altImg: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=85",
+      desc: "Golden caramelized edges giving way to a chewy brown-butter center studded with molten 64% dark chocolate chunks and flaky sea salt.",
+      ingredients: "Browned Butter, 64% Dark Chocolate Chunks, Muscovado Sugar, Sea Salt",
+      portion: "1 Thick Bakery Cookie (~105 g)",
+      pairing: "Espresso or Hot Chocolate",
+      reviews: [
+        { name: "Jannat Ara", stars: 5, text: "Crisp outside, gooey chocolate pools inside. That pinch of sea salt makes it perfect." },
+        { name: "Rehan Siddiqui", stars: 5, text: "Hands down my favorite snack to grab with an iced coffee." }
+      ]
+    },
+    scone: {
+      slug: "scone",
+      name: "Scone",
+      cat: "Pastries",
+      badge: "Tea Pairing",
+      price: 220,
+      img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=85",
+      altImg: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85",
+      desc: "Classic golden cream scone with a lightly crisp crust and tender, buttery crumb, baked fresh each morning for tea and coffee pairings.",
+      ingredients: "Heavy Cream, Cultured Butter, Organic Flour, Raw Cane Sugar",
+      portion: "1 Classic Scone (~100 g)",
+      pairing: "Chai Latte or Cappuccino",
+      reviews: [
+        { name: "Nusrat Jahan", stars: 5, text: "Delicate, crumbly without being dry, and pairs wonderfully with Chai Latte." },
+        { name: "Sabbir Ahmed", stars: 4, text: "Simple, comforting, and clearly baked with real butter." }
+      ]
+    },
+    "danish-pastry": {
+      slug: "danish-pastry",
+      name: "Danish Pastry",
+      cat: "Pastries",
+      badge: "Seasonal",
+      price: 270,
+      img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=85",
+      altImg: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=85",
+      desc: "Crisp, flaky laminated pastry pocket filled with velvety vanilla custard and tangy house-simmered mixed berry compote.",
+      ingredients: "Laminated Butter Dough, Vanilla Bean Custard, Mixed Berry Compote",
+      portion: "1 Artisan Danish (~115 g)",
+      pairing: "Iced Coffee or Latte",
+      reviews: [
+        { name: "Lamia Haque", stars: 5, text: "Tart berries and smooth custard inside crisp pastry—balanced and delicious." },
+        { name: "Ovi Rahman", stars: 5, text: "Looks like a work of art and tastes even better fresh from the morning tray." }
+      ]
+    }
+  };
+
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get("item") || "latte";
+  const product = PRODUCTS[slug] || PRODUCTS.latte;
+
+  document.title = `${product.name} | CoffeeBilash`;
+
+  const mainImg = document.getElementById("cb-prod-main-img");
+  const thumb1Btn = document.getElementById("cb-prod-thumb-1");
+  const thumb2Btn = document.getElementById("cb-prod-thumb-2");
+  const thumb1Img = document.getElementById("cb-prod-thumb-img-1");
+  const thumb2Img = document.getElementById("cb-prod-thumb-img-2");
+  const badgeEl = document.getElementById("cb-prod-badge");
+  const catEl = document.getElementById("cb-prod-cat");
+  const priceEl = document.getElementById("cb-prod-price");
+  const descEl = document.getElementById("cb-prod-desc");
+  const ingEl = document.getElementById("cb-prod-ingredients");
+  const portEl = document.getElementById("cb-prod-portion");
+  const pairEl = document.getElementById("cb-prod-pairing");
+  const favBtn = document.getElementById("cb-prod-fav-btn");
+  const addTrayBtn = document.getElementById("cb-prod-add-tray");
+  const actionMsg = document.getElementById("cb-prod-action-msg");
+
+  if (mainImg) {
+    mainImg.src = product.img;
+    mainImg.alt = product.name;
+  }
+  if (thumb1Img) thumb1Img.src = product.img;
+  if (thumb2Img) thumb2Img.src = product.altImg;
+  if (badgeEl) badgeEl.textContent = product.badge;
+  if (catEl) catEl.textContent = product.cat;
+  titleEl.textContent = product.name;
+  if (priceEl) priceEl.textContent = `\u09F3${product.price}`;
+  if (descEl) descEl.textContent = product.desc;
+  if (ingEl) ingEl.textContent = product.ingredients;
+  if (portEl) portEl.textContent = product.portion;
+  if (pairEl) pairEl.textContent = product.pairing;
+  if (favBtn) favBtn.dataset.item = product.name;
+
+  if (thumb1Btn && thumb2Btn && mainImg) {
+    thumb1Btn.addEventListener("click", () => {
+      mainImg.src = product.img;
+      thumb1Btn.classList.add("active");
+      thumb2Btn.classList.remove("active");
+    });
+    thumb2Btn.addEventListener("click", () => {
+      mainImg.src = product.altImg;
+      thumb2Btn.classList.add("active");
+      thumb1Btn.classList.remove("active");
+    });
+  }
+
+  if (addTrayBtn) {
+    addTrayBtn.addEventListener("click", () => {
+      const STORAGE_KEY = "coffeebilash_preview_tray_v1";
+      let tray = {};
+      try { tray = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { tray = {}; }
+      if (!tray[product.slug]) {
+        tray[product.slug] = { id: product.slug, name: product.name, price: product.price, qty: 0 };
+      }
+      tray[product.slug].qty += 1;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tray)); } catch {}
+      if (actionMsg) {
+        actionMsg.textContent = `${product.name} added to your Order Tray (Qty: ${tray[product.slug].qty}).`;
+        actionMsg.hidden = false;
+      }
+    });
+  }
+
+  // Reviews (persisted in localStorage safely via textContent)
+  const REVIEWS_KEY = `coffeebilash_reviews_${product.slug}`;
+  let userReviews = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(REVIEWS_KEY) || "[]");
+    if (Array.isArray(saved)) userReviews = saved;
+  } catch { userReviews = []; }
+
+  const reviewsList = document.getElementById("cb-reviews-list");
+  const avgEl = document.getElementById("cb-prod-rating-avg");
+  const countEl = document.getElementById("cb-prod-rating-count");
+  const bigScoreEl = document.getElementById("cb-reviews-big-score");
+
+  function renderReviews() {
+    const allReviews = [...userReviews, ...product.reviews];
+    const total = allReviews.reduce((s, r) => s + Number(r.stars || 5), 0);
+    const avg = allReviews.length ? (total / allReviews.length).toFixed(1) : "5.0";
+    if (avgEl) avgEl.textContent = avg;
+    if (bigScoreEl) bigScoreEl.textContent = avg;
+    if (countEl) countEl.textContent = `(${allReviews.length} reviews)`;
+    if (!reviewsList) return;
+
+    reviewsList.innerHTML = "";
+    allReviews.forEach((rev) => {
+      const card = document.createElement("div");
+      card.className = "cb-review-item";
+
+      const top = document.createElement("div");
+      top.className = "cb-review-item-top";
+
+      const author = document.createElement("span");
+      author.className = "cb-review-author";
+      author.textContent = rev.name;
+
+      const stars = document.createElement("span");
+      stars.className = "cb-review-stars";
+      const n = Math.max(1, Math.min(5, Number(rev.stars || 5)));
+      stars.textContent = "\u2605".repeat(n) + "\u2606".repeat(5 - n);
+
+      top.appendChild(author);
+      top.appendChild(stars);
+
+      const body = document.createElement("p");
+      body.className = "cb-review-text";
+      body.textContent = rev.text;
+
+      card.appendChild(top);
+      card.appendChild(body);
+      reviewsList.appendChild(card);
+    });
+  }
+
+  let selectedStars = 5;
+  const starPicker = document.getElementById("cb-star-picker");
+  if (starPicker) {
+    const starBtns = starPicker.querySelectorAll(".cb-star-btn");
+    starBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedStars = Number(btn.dataset.stars || 5);
+        starBtns.forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.stars) <= selectedStars);
+        });
+      });
+    });
+  }
+
+  const reviewForm = document.getElementById("cb-review-form");
+  if (reviewForm) {
+    reviewForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("cb-rev-name");
+      const commentInput = document.getElementById("cb-rev-comment");
+      const name = (nameInput?.value || "").trim();
+      const text = (commentInput?.value || "").trim();
+      if (!name || !text) return;
+      userReviews.unshift({ name, stars: selectedStars, text });
+      try { localStorage.setItem(REVIEWS_KEY, JSON.stringify(userReviews)); } catch {}
+      reviewForm.reset();
+      selectedStars = 5;
+      if (starPicker) {
+        starPicker.querySelectorAll(".cb-star-btn").forEach((b) => b.classList.add("active"));
+      }
+      renderReviews();
+    });
+  }
+
+  renderReviews();
+
+  // Related Products (3 from same category or complementary)
+  const relatedGrid = document.getElementById("cb-related-grid");
+  if (relatedGrid) {
+    const others = Object.values(PRODUCTS).filter((p) => p.slug !== product.slug);
+    const sameCat = others.filter((p) => p.cat === product.cat);
+    const diffCat = others.filter((p) => p.cat !== product.cat);
+    const picks = [...sameCat.slice(0, 2), ...diffCat.slice(0, 1)].slice(0, 3);
+    relatedGrid.innerHTML = "";
+    picks.forEach((item) => {
+      const link = document.createElement("a");
+      link.className = "cb-related-card";
+      link.href = `product.html?item=${encodeURIComponent(item.slug)}`;
+
+      const img = document.createElement("img");
+      img.src = item.img;
+      img.alt = item.name;
+      img.loading = "lazy";
+
+      const body = document.createElement("div");
+      body.className = "cb-related-card-body";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = item.name;
+
+      const price = document.createElement("span");
+      price.textContent = `\u09F3${item.price}`;
+
+      body.appendChild(h3);
+      body.appendChild(price);
+      link.appendChild(img);
+      link.appendChild(body);
+      relatedGrid.appendChild(link);
+    });
+  }
 }
