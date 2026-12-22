@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initContactBranches();
   initAuthPage();
   initSharedOfferCountdown();
+  initGalleryHoverVideos();
 });
 
 /**
@@ -1339,4 +1340,33 @@ function initSharedOfferCountdown() {
   }
   tick();
   setInterval(tick, 1000);
+}
+
+function initGalleryHoverVideos() {
+  const items = document.querySelectorAll(".gallery-item");
+  if (!items.length) return;
+
+  items.forEach((item) => {
+    const video = item.querySelector(".gallery-hover-video");
+    if (!video) return;
+
+    function startPreview() {
+      if (!video.getAttribute("src") && video.dataset.src) {
+        video.setAttribute("src", video.dataset.src);
+      }
+      item.classList.add("is-video-playing");
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+
+    function stopPreview() {
+      item.classList.remove("is-video-playing");
+      video.pause();
+    }
+
+    item.addEventListener("mouseenter", startPreview);
+    item.addEventListener("mouseleave", stopPreview);
+    item.addEventListener("focusin", startPreview);
+    item.addEventListener("focusout", stopPreview);
+  });
 }

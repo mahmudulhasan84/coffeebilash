@@ -3516,3 +3516,30 @@ html[lang="bn"] body {
 .cb-bento-plus {
   z-index: 4;
 }
+
+/* Gallery Hover Micro-Video Reveal */
+.gallery-item {
+  position: relative;
+}
+
+.gallery-hover-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item.is-video-playing .gallery-hover-video {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gallery-item .gallery-caption {
+  z-index: 3;
+}
