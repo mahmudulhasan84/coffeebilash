@@ -3,6 +3,7 @@
 // ==========================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
+  applyAdminCmsOverrides();
   initMobileMenu();
   initContactForm();
   initLiveStatus();
@@ -1602,6 +1603,26 @@ function initProductDetailPage() {
     }
   };
 
+  let cmsProducts = null;
+  try {
+    const rawCms = JSON.parse(localStorage.getItem("coffeebilash_admin_cms_v1") || "null");
+    if (rawCms && Array.isArray(rawCms.products)) cmsProducts = rawCms.products;
+  } catch { cmsProducts = null; }
+
+  if (cmsProducts) {
+    cmsProducts.forEach((cp) => {
+      if (!cp || !cp.slug) return;
+      const existing = PRODUCTS[cp.slug];
+      PRODUCTS[cp.slug] = {
+        ...(existing || {}),
+        ...cp,
+        reviews: (existing && existing.reviews) ? existing.reviews : [
+          { name: "CoffeeBilash Guest", stars: 5, text: "Freshly crafted and delicious!" }
+        ]
+      };
+    });
+  }
+
   const params = new URLSearchParams(window.location.search);
   const slug = params.get("item") || "latte";
   const product = PRODUCTS[slug] || PRODUCTS.latte;
@@ -1791,5 +1812,146 @@ function initProductDetailPage() {
       link.appendChild(body);
       relatedGrid.appendChild(link);
     });
+  }
+}
+
+function applyAdminCmsOverrides() {
+  let cms = null;
+  try {
+    cms = JSON.parse(localStorage.getItem("coffeebilash_admin_cms_v1") || "null");
+  } catch { cms = null; }
+  if (!cms || typeof cms !== "object") return;
+
+  if (cms.theme?.primary) {
+    document.documentElement.style.setProperty("--color-primary", cms.theme.primary);
+    if (cms.theme.primaryDark) {
+      document.documentElement.style.setProperty("--color-primary-dark", cms.theme.primaryDark);
+    }
+  }
+
+  if (cms.announcement?.enabled && cms.announcement.text) {
+    if (!document.getElementById("cb-admin-announce-bar")) {
+      const bar = document.createElement("div");
+      bar.id = "cb-admin-announce-bar";
+      bar.style.cssText = "background:#8B4513;color:#FFF8DC;text-align:center;padding:0.45rem 1rem;font-size:0.82rem;font-weight:700;letter-spacing:0.02em;position:relative;z-index:60;";
+      bar.textContent = cms.announcement.text;
+      document.body.prepend(bar);
+    }
+  }
+
+  const hp = cms.homepage || {};
+  const setTxt = (sel, val) => {
+    if (!val) return;
+    const el = document.querySelector(sel);
+    if (el) el.textContent = val;
+  };
+  setTxt(".hero-eyebrow", hp.eyebrow);
+  setTxt("#hero-title", hp.title);
+  setTxt("#hero-subtitle", hp.subtitle);
+  setTxt(".hero-actions .btn-primary", hp.ctaPrimary);
+  setTxt(".hero-actions .hero-btn-secondary", hp.ctaSecondary);
+  setTxt(".cb-chapter-kicker", hp.cupKicker);
+  setTxt(".cb-ring-section h2", hp.cupHeading);
+  setTxt(".cb-chapter-story", hp.cupDesc);
+  setTxt(".cb-collage-brand-kicker", hp.collageKicker);
+  setTxt(".cb-collage-year", hp.collageYear);
+  setTxt(".cb-footer-tagline", hp.footerTagline);
+  if (hp.footerCopy) {
+    document.querySelectorAll(".footer-copy").forEach((el) => { el.textContent = hp.footerCopy; });
+  }
+
+  if (cms.offerTimerLabel) {
+    setTxt("#cb-offer-timer-text", cms.offerTimerLabel);
+  }
+
+  if (Array.isArray(cms.offers)) {
+    cms.offers.forEach((off) => {
+      const card = document.querySelector(`.cb-bento-${off.id}`);
+      if (!card) return;
+      card.style.display = off.visible === false ? "none" : "";
+      const h3 = card.querySelector("h3");
+      const now = card.querySelector(".cb-offer-now");
+      const old = card.querySelector(".cb-offer-old");
+      const badge = card.querySelector(".cb-offer-badge span");
+      const img = card.querySelector(".cb-img-primary");
+      if (h3 && off.title) h3.textContent = off.title;
+      if (now && off.price) now.textContent = `\u09F3${off.price}`;
+      if (old && off.oldPrice) old.textContent = `\u09F3${off.oldPrice}`;
+      if (badge && off.badge) badge.textContent = off.badge;
+      if (img && off.img) img.src = off.img;
+    });
+  }
+
+  if (Array.isArray(cms.products)) {
+    const prodMap = new Map(cms.products.map((p) => [p.slug, p]));
+    document.querySelectorAll("a.menu-card-link").forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      const m = href.match(/item=([^&]+)/);
+      if (!m) return;
+      const p = prodMap.get(m[1]);
+      const article = link.closest(".menu-card");
+      if (!p) {
+        if (article) article.style.display = "none";
+        return;
+      }
+      const h3 = link.querySelector("h3");
+      const price = link.querySelector(".menu-price");
+      const badge = link.querySelector(".menu-badge");
+      const desc = link.querySelector(".menu-desc");
+      const img = link.querySelector(".cb-img-primary");
+      if (h3) h3.textContent = p.name;
+      if (price) price.textContent = `\u09F3${p.price}`;
+      if (badge) badge.textContent = p.available === false ? "Sold Out" : p.badge;
+      if (desc) desc.textContent = p.shortDesc;
+      if (img && p.img) img.src = p.img;
+      if (article) article.style.opacity = p.available === false ? "0.62" : "";
+    });
+
+    document.querySelectorAll(".sig-card").forEach((card) => {
+      const link = card.querySelector("a.sig-card-link");
+      const btn = card.querySelector(".sig-add-btn");
+      const slug = btn?.dataset?.id || (link?.getAttribute("href") || "").match(/item=([^&]+)/)?.[1];
+      const p = slug ? prodMap.get(slug) : null;
+      if (!p) return;
+      const h3 = card.querySelector("h3");
+      const price = card.querySelector(".sig-price");
+      const img = card.querySelector(".cb-img-primary");
+      if (h3) h3.textContent = p.name;
+      if (price) price.textContent = `\u09F3${p.price}`;
+      if (img && p.img) img.src = p.img;
+      if (btn) {
+        btn.dataset.name = p.name;
+        btn.dataset.price = String(p.price);
+        btn.disabled = p.available === false;
+        if (p.available === false) btn.textContent = "Sold Out";
+      }
+    });
+  }
+
+  const ct = cms.contact || {};
+  if (ct.phone) {
+    document.querySelectorAll(".contact-card a[href^='tel:']").forEach((a) => {
+      a.href = `tel:+88${ct.phone.replace(/\D/g, "")}`;
+      a.textContent = ct.phone;
+    });
+  }
+  if (ct.email) {
+    document.querySelectorAll(".contact-card a[href^='mailto:']").forEach((a) => {
+      a.href = `mailto:${ct.email}`;
+      a.textContent = ct.email;
+    });
+  }
+  if (ct.facebook) {
+    document.querySelectorAll(".social-link[aria-label='Facebook']").forEach((a) => { a.href = ct.facebook; });
+  }
+  if (ct.whatsapp) {
+    const waDigits = ct.whatsapp.replace(/\D/g, "");
+    const waFormatted = waDigits.startsWith("88") ? waDigits : `88${waDigits}`;
+    document.querySelectorAll(".social-link[aria-label='WhatsApp'], .cb-inline-wa-link").forEach((a) => {
+      a.href = `https://wa.me/${waFormatted}`;
+    });
+  }
+  if (ct.instagram) {
+    document.querySelectorAll(".social-link[aria-label='Instagram']").forEach((a) => { a.href = ct.instagram; });
   }
 }

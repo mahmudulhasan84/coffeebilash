@@ -3303,6 +3303,21 @@
       trayBackdrop.addEventListener('click', closeDrawer);
 
       trayConfirm.addEventListener('click', () => {
+        const items = Object.values(tray);
+        if (items.length) {
+          const total = items.reduce((sum, i) => sum + i.qty * i.price, 0);
+          try {
+            const orders = JSON.parse(localStorage.getItem('coffeebilash_orders_v1') || '[]');
+            orders.unshift({
+              id: 'CB-' + String(Math.floor(1000 + Math.random() * 9000)),
+              items,
+              total,
+              status: 'Pending',
+              createdAt: new Date().toISOString()
+            });
+            localStorage.setItem('coffeebilash_orders_v1', JSON.stringify(orders));
+          } catch {}
+        }
         tray = {};
         saveTray();
         renderTray();
@@ -3314,6 +3329,16 @@
       const newsMsg = document.getElementById('cb-newsletter-msg');
       newsForm?.addEventListener('submit', (e) => {
         e.preventDefault();
+        const emailVal = (document.getElementById('cb-newsletter-email')?.value || '').trim();
+        if (emailVal) {
+          try {
+            const subs = JSON.parse(localStorage.getItem('coffeebilash_newsletter_v1') || '[]');
+            if (!subs.some((s) => s.email === emailVal)) {
+              subs.unshift({ email: emailVal, joinedAt: new Date().toISOString() });
+              localStorage.setItem('coffeebilash_newsletter_v1', JSON.stringify(subs));
+            }
+          } catch {}
+        }
         newsMsg.textContent = 'Thank you! Fresh brew alerts are on the way.';
         newsForm.reset();
       });

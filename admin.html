@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CoffeeBilash Executive Admin Portal — Manage menu items, special offers, orders, reviews, branches, homepage content, and site settings.">
+  <title>Admin Portal | CoffeeBilash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="adm-body">
+
+  <!-- Admin Login Gate -->
+  <section id="cb-admin-gate" class="adm-gate">
+    <div class="adm-gate-card">
+      <div class="adm-gate-brand">
+        <img src="images/cb-monogram.png" alt="CB">
+        <div>
+          <h1>CoffeeBilash</h1>
+          <span>Executive Admin Portal</span>
+        </div>
+      </div>
+      <p class="adm-gate-sub">Sign in to manage menu items, pricing, special offers, live orders, reviews, branches, and homepage content.</p>
+
+      <form id="adm-login-form">
+        <div class="adm-field">
+          <label for="adm-login-email">Admin Email</label>
+          <input type="email" id="adm-login-email" placeholder="admin@coffeebilash.com" required>
+        </div>
+        <div class="adm-field">
+          <label for="adm-login-pass">Passcode</label>
+          <input type="password" id="adm-login-pass" placeholder="Enter admin passcode" required>
+        </div>
+        <div class="adm-gate-actions">
+          <button type="submit" class="adm-btn adm-btn-primary">Sign In to Admin Portal</button>
+          <button type="button" id="adm-fill-demo" class="adm-btn adm-btn-outline">Fill Owner Credentials</button>
+          <a href="index.html" class="adm-btn adm-btn-outline">&larr; Back to Live Website</a>
+        </div>
+        <p id="adm-gate-error" class="adm-gate-error" hidden></p>
+      </form>
+
+      <div class="adm-gate-hint">
+        <strong>Default Access:</strong> <code>admin@coffeebilash.com</code> &bull; Passcode: <code>CoffeeBilash2026</code><br>
+        You can change the passcode anytime inside <strong>Theme &amp; Settings</strong>.
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard Shell -->
+  <div id="cb-admin-app" class="adm-app" hidden>
+    <div id="adm-side-backdrop" class="adm-side-backdrop"></div>
+
+    <aside id="adm-sidebar" class="adm-sidebar" aria-label="Admin Navigation">
+      <div class="adm-side-brand">
+        <img src="images/cb-monogram.png" alt="CB">
+        <div>
+          <strong>CoffeeBilash</strong>
+          <small>Admin Control</small>
+        </div>
+      </div>
+
+      <nav class="adm-nav">
+        <button type="button" class="adm-nav-btn active" data-tab="overview">
+          <span class="adm-nav-left">Overview</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="homepage">
+          <span class="adm-nav-left">Homepage &amp; Hero</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="products">
+          <span class="adm-nav-left">Menu &amp; Products</span>
+          <span class="adm-nav-pill" id="nav-count-products">12</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="offers">
+          <span class="adm-nav-left">Special Offers</span>
+          <span class="adm-nav-pill" id="nav-count-offers">6</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="orders">
+          <span class="adm-nav-left">Orders</span>
+          <span class="adm-nav-pill" id="nav-count-orders">0</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="reviews">
+          <span class="adm-nav-left">Reviews</span>
+          <span class="adm-nav-pill" id="nav-count-reviews">0</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="branches">
+          <span class="adm-nav-left">Branches &amp; Contact</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="inbox">
+          <span class="adm-nav-left">Inbox &amp; Members</span>
+          <span class="adm-nav-pill" id="nav-count-inbox">0</span>
+        </button>
+        <button type="button" class="adm-nav-btn" data-tab="settings">
+          <span class="adm-nav-left">Theme &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="adm-side-footer">
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn-outline adm-btn-sm">View Live Website &#8599;</a>
+        <button type="button" id="adm-logout-btn" class="adm-btn adm-btn-danger adm-btn-sm">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="adm-main">
+      <header class="adm-topbar">
+        <div class="adm-topbar-left">
+          <button type="button" id="adm-menu-toggle" class="adm-menu-toggle" aria-label="Open menu">&#9776;</button>
+          <h2 id="adm-page-title">Overview</h2>
+        </div>
+        <div class="adm-topbar-right">
+          <span class="adm-status-chip"><span class="adm-status-dot"></span><span id="adm-live-badge">Site Live</span></span>
+          <a href="menu.html" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn-outline adm-btn-sm">Preview Menu &#8599;</a>
+        </div>
+      </header>
+
+      <main class="adm-content">
+        <!-- 1. Overview -->
+        <section id="panel-overview" class="adm-panel active">
+          <div class="adm-kpi-grid">
+            <div class="adm-kpi">
+              <span class="adm-kpi-label">Menu Products</span>
+              <strong class="adm-kpi-val" id="kpi-products">12</strong>
+              <span class="adm-kpi-sub" id="kpi-products-sub">Active on Menu &amp; Product Routes</span>
+            </div>
+            <div class="adm-kpi">
+              <span class="adm-kpi-label">Live Orders</span>
+              <strong class="adm-kpi-val" id="kpi-orders">0</strong>
+              <span class="adm-kpi-sub" id="kpi-revenue">Total Revenue: &#2547;0</span>
+            </div>
+            <div class="adm-kpi">
+              <span class="adm-kpi-label">Special Offers</span>
+              <strong class="adm-kpi-val" id="kpi-offers">6</strong>
+              <span class="adm-kpi-sub">Active Bento &amp; Deals</span>
+            </div>
+            <div class="adm-kpi">
+              <span class="adm-kpi-label">Guest Reviews</span>
+              <strong class="adm-kpi-val" id="kpi-reviews">0</strong>
+              <span class="adm-kpi-sub">Customer Ratings</span>
+            </div>
+            <div class="adm-kpi">
+              <span class="adm-kpi-label">Inbox &amp; Subscribers</span>
+              <strong class="adm-kpi-val" id="kpi-inbox">0</strong>
+              <span class="adm-kpi-sub" id="kpi-members">0 Registered Members</span>
+            </div>
+          </div>
+
+          <div class="adm-grid-2">
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h3>Quick Site Controls</h3>
+              </div>
+              <div class="adm-field">
+                <label for="ov-store-status">Store Live Status Banner</label>
+                <select id="ov-store-status">
+                  <option value="open">Open Now — Normal Service</option>
+                  <option value="busy">Busy Hour — Slight Prep Delay</option>
+                  <option value="closed">Closed Today — Pre-Order Only</option>
+                </select>
+              </div>
+              <div class="adm-field">
+                <label for="ov-announce-enabled">Top Announcement Bar</label>
+                <select id="ov-announce-enabled">
+                  <option value="off">Hidden</option>
+                  <option value="on">Visible Across Website</option>
+                </select>
+              </div>
+              <div class="adm-field">
+                <label for="ov-announce-text">Announcement Message</label>
+                <input type="text" id="ov-announce-text" placeholder="e.g. Fresh 6 AM Croissants &amp; 25% Off Morning Latte!">
+              </div>
+              <button type="button" id="ov-save-quick" class="adm-btn adm-btn-primary">Save &amp; Publish Quick Controls</button>
+            </div>
+
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h3>Recent Orders</h3>
+                <button type="button" class="adm-btn adm-btn-outline adm-btn-sm" data-jump-tab="orders">Manage All</button>
+              </div>
+              <div id="ov-recent-orders" class="adm-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Homepage & Hero -->
+        <section id="panel-homepage" class="adm-panel">
+          <form id="adm-homepage-form">
+            <div class="adm-grid-2">
+              <div class="adm-card">
+                <div class="adm-card-head"><h3>Hero Banner Section</h3></div>
+                <div class="adm-field">
+                  <label for="hp-eyebrow">Hero Eyebrow</label>
+                  <input type="text" id="hp-eyebrow">
+                </div>
+                <div class="adm-field">
+                  <label for="hp-title">Hero Headline</label>
+                  <input type="text" id="hp-title">
+                </div>
+                <div class="adm-field">
+                  <label for="hp-subtitle">Hero Subtitle</label>
+                  <textarea id="hp-subtitle" rows="2"></textarea>
+                </div>
+                <div class="adm-form-grid-2">
+                  <div class="adm-field">
+                    <label for="hp-cta-primary">Primary Button Text</label>
+                    <input type="text" id="hp-cta-primary">
+                  </div>
+                  <div class="adm-field">
+                    <label for="hp-cta-secondary">Secondary Button Text</label>
+                    <input type="text" id="hp-cta-secondary">
+                  </div>
+                </div>
+              </div>
+
+              <div class="adm-card">
+                <div class="adm-card-head"><h3>What's in Your Cup &amp; Craft Story</h3></div>
+                <div class="adm-field">
+                  <label for="hp-cup-kicker">Section Kicker</label>
+                  <input type="text" id="hp-cup-kicker">
+                </div>
+                <div class="adm-field">
+                  <label for="hp-cup-heading">Section Headline</label>
+                  <input type="text" id="hp-cup-heading">
+                </div>
+                <div class="adm-field">
+                  <label for="hp-cup-desc">Section Description</label>
+                  <textarea id="hp-cup-desc" rows="2"></textarea>
+                </div>
+                <div class="adm-form-grid-2">
+                  <div class="adm-field">
+                    <label for="hp-collage-kicker">Collage Kicker</label>
+                    <input type="text" id="hp-collage-kicker">
+                  </div>
+                  <div class="adm-field">
+                    <label for="hp-collage-year">Collage Year</label>
+                    <input type="text" id="hp-collage-year">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="adm-card">
+              <div class="adm-card-head"><h3>Footer Copy &amp; Tagline</h3></div>
+              <div class="adm-form-grid-2">
+                <div class="adm-field">
+                  <label for="hp-footer-tagline">Footer Brand Tagline</label>
+                  <input type="text" id="hp-footer-tagline">
+                </div>
+                <div class="adm-field">
+                  <label for="hp-footer-copy">Footer Copyright Line</label>
+                  <input type="text" id="hp-footer-copy">
+                </div>
+              </div>
+              <button type="submit" class="adm-btn adm-btn-primary">Save Homepage Content</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 3. Menu & Products -->
+        <section id="panel-products" class="adm-panel">
+          <div class="adm-card">
+            <div class="adm-toolbar">
+              <input type="search" id="prod-search" class="adm-search" placeholder="Search product name, category or badge...">
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <select id="prod-cat-filter" style="padding:0.55rem 0.85rem; border-radius:10px; border:1.5px solid var(--adm-border);">
+                  <option value="all">All Categories</option>
+                  <option value="Drinks">Drinks</option>
+                  <option value="Pastries">Pastries</option>
+                </select>
+                <button type="button" id="prod-add-btn" class="adm-btn adm-btn-primary">+ Add New Product</button>
+              </div>
+            </div>
+
+            <div class="adm-table-wrap">
+              <table class="adm-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Badge</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="prod-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Special Offers -->
+        <section id="panel-offers" class="adm-panel">
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3>Offer Countdown Timer Control</h3>
+            </div>
+            <div class="adm-form-grid-2">
+              <div class="adm-field">
+                <label for="off-timer-label">Countdown Label</label>
+                <input type="text" id="off-timer-label" placeholder="Offer Ends In">
+              </div>
+              <div class="adm-field">
+                <label for="off-timer-hours">Set Duration (Hours from Now)</label>
+                <div style="display:flex; gap:0.5rem;">
+                  <input type="number" id="off-timer-hours" min="1" max="168" value="14">
+                  <button type="button" id="off-reset-timer" class="adm-btn adm-btn-outline">Reset Timer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3>Bento Special Offer Cards (6 Deals)</h3>
+              <button type="button" id="off-save-all" class="adm-btn adm-btn-primary adm-btn-sm">Save All Offers</button>
+            </div>
+            <div id="off-cards-editor" class="adm-grid-2"></div>
+          </div>
+        </section>
+
+        <!-- 5. Orders -->
+        <section id="panel-orders" class="adm-panel">
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3>Live Order Tray &amp; Walk-In Orders</h3>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" id="ord-add-sample" class="adm-btn adm-btn-outline adm-btn-sm">+ Add Walk-In Order</button>
+                <button type="button" id="ord-clear-done" class="adm-btn adm-btn-danger adm-btn-sm">Clear Completed</button>
+              </div>
+            </div>
+            <div id="ord-list" class="adm-list"></div>
+          </div>
+        </section>
+
+        <!-- 6. Reviews -->
+        <section id="panel-reviews" class="adm-panel">
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h3>Customer Ratings &amp; Feedback Moderation</h3>
+              <select id="rev-prod-filter" style="padding:0.5rem 0.85rem; border-radius:10px; border:1.5px solid var(--adm-border);">
+                <option value="all">All Products</option>
+              </select>
+            </div>
+            <div id="rev-list" class="adm-list"></div>
+          </div>
+        </section>
+
+        <!-- 7. Branches & Contact -->
+        <section id="panel-branches" class="adm-panel">
+          <form id="adm-contact-form">
+            <div class="adm-grid-2">
+              <div class="adm-card">
+                <div class="adm-card-head"><h3>Main Contact &amp; Address</h3></div>
+                <div class="adm-field">
+                  <label for="ct-phone">Main Phone Number</label>
+                  <input type="text" id="ct-phone">
+                </div>
+                <div class="adm-field">
+                  <label for="ct-email">Contact Email</label>
+                  <input type="email" id="ct-email">
+                </div>
+                <div class="adm-field">
+                  <label for="ct-address">Flagship Address</label>
+                  <input type="text" id="ct-address">
+                </div>
+                <div class="adm-field">
+                  <label for="ct-hours">Opening Hours</label>
+                  <input type="text" id="ct-hours">
+                </div>
+              </div>
+
+              <div class="adm-card">
+                <div class="adm-card-head"><h3>Social Media Links</h3></div>
+                <div class="adm-field">
+                  <label for="soc-fb">Facebook URL</label>
+                  <input type="url" id="soc-fb">
+                </div>
+                <div class="adm-field">
+                  <label for="soc-wa">WhatsApp Number (e.g. 01963118484)</label>
+                  <input type="text" id="soc-wa">
+                </div>
+                <div class="adm-field">
+                  <label for="soc-ig">Instagram URL</label>
+                  <input type="url" id="soc-ig">
+                </div>
+              </div>
+            </div>
+
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h3>Dhaka Branches (4 Locations)</h3>
+                <button type="submit" class="adm-btn adm-btn-primary btn-sm">Save Contact &amp; Branches</button>
+              </div>
+              <div id="br-editor-grid" class="adm-grid-2"></div>
+            </div>
+          </form>
+        </section>
+
+        <!-- 8. Inbox & Members -->
+        <section id="panel-inbox" class="adm-panel">
+          <div class="adm-grid-2">
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h3>Contact Messages</h3>
+                <button type="button" id="inb-clear-msgs" class="adm-btn adm-btn-danger adm-btn-sm">Clear All</button>
+              </div>
+              <div id="inb-messages-list" class="adm-list"></div>
+            </div>
+
+            <div class="adm-card">
+              <div class="adm-card-head"><h3>Newsletter Subscribers</h3></div>
+              <div id="inb-newsletter-list" class="adm-list" style="margin-bottom:1.25rem;"></div>
+
+              <div class="adm-card-head"><h3>Registered Members</h3></div>
+              <div id="inb-members-list" class="adm-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Theme & Settings -->
+        <section id="panel-settings" class="adm-panel">
+          <div class="adm-grid-2">
+            <div class="adm-card">
+              <div class="adm-card-head"><h3>Brand Accent Color</h3></div>
+              <p style="font-size:0.86rem; color:var(--adm-muted); margin-top:0;">Choose the active primary brand color applied across buttons, highlights, and badges on your website.</p>
+              <div class="adm-swatches" id="set-color-swatches">
+                <button type="button" class="adm-swatch active" data-color="#8B4513" data-dark="#6F370F"><span class="adm-swatch-dot" style="background:#8B4513;"></span>Classic Espresso</button>
+                <button type="button" class="adm-swatch" data-color="#B45309" data-dark="#92400E"><span class="adm-swatch-dot" style="background:#B45309;"></span>Roasted Caramel</button>
+                <button type="button" class="adm-swatch" data-color="#2D5A4C" data-dark="#1E3F35"><span class="adm-swatch-dot" style="background:#2D5A4C;"></span>Botanical Roast</button>
+                <button type="button" class="adm-swatch" data-color="#3E2723" data-dark="#231612"><span class="adm-swatch-dot" style="background:#3E2723;"></span>Dark Cocoa</button>
+              </div>
+            </div>
+
+            <div class="adm-card">
+              <div class="adm-card-head"><h3>Admin Security</h3></div>
+              <form id="adm-pass-form">
+                <div class="adm-field">
+                  <label for="set-new-pass">New Admin Passcode</label>
+                  <input type="password" id="set-new-pass" minlength="6" placeholder="Minimum 6 characters" required>
+                </div>
+                <button type="submit" class="adm-btn adm-btn-primary">Update Passcode</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head"><h3>Backup, Restore &amp; Reset</h3></div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+              <button type="button" id="set-export-json" class="adm-btn adm-btn-outline">Export Full CMS Backup (.json)</button>
+              <label class="adm-btn adm-btn-outline" style="cursor:pointer;">
+                Import CMS Backup (.json)
+                <input type="file" id="set-import-json" accept="application/json" hidden>
+              </label>
+              <button type="button" id="set-reset-all" class="adm-btn adm-btn-danger">Reset Website Overrides to Default</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Product Add/Edit Modal -->
+  <div id="prod-modal-backdrop" class="adm-modal-backdrop" hidden>
+    <div class="adm-modal" role="dialog" aria-modal="true" aria-labelledby="prod-modal-title">
+      <div class="adm-card-head">
+        <h3 id="prod-modal-title">Edit Product</h3>
+        <button type="button" id="prod-modal-close" class="adm-btn adm-btn-outline adm-btn-sm">Close</button>
+      </div>
+      <form id="prod-modal-form">
+        <input type="hidden" id="pm-slug">
+        <div class="adm-form-grid-2">
+          <div class="adm-field">
+            <label for="pm-name">Product Name</label>
+            <input type="text" id="pm-name" required>
+          </div>
+          <div class="adm-field">
+            <label for="pm-cat">Category</label>
+            <select id="pm-cat">
+              <option value="Drinks">Drinks</option>
+              <option value="Pastries">Pastries</option>
+            </select>
+          </div>
+          <div class="adm-field">
+            <label for="pm-badge">Badge Label</label>
+            <input type="text" id="pm-badge" placeholder="Best Seller">
+          </div>
+          <div class="adm-field">
+            <label for="pm-price">Price (&#2547;)</label>
+            <input type="number" id="pm-price" min="1" required>
+          </div>
+        </div>
+        <div class="adm-form-grid-2">
+          <div class="adm-field">
+            <label for="pm-img">Primary Image URL</label>
+            <input type="text" id="pm-img" required>
+          </div>
+          <div class="adm-field">
+            <label for="pm-alt-img">Hover / Alternate Image URL</label>
+            <input type="text" id="pm-alt-img">
+          </div>
+        </div>
+        <div class="adm-field">
+          <label for="pm-short">Short Card Description (Menu Grid)</label>
+          <input type="text" id="pm-short" required>
+        </div>
+        <div class="adm-field">
+          <label for="pm-desc">Full Product Description (Dedicated Page)</label>
+          <textarea id="pm-desc" rows="2" required></textarea>
+        </div>
+        <div class="adm-form-grid-2">
+          <div class="adm-field">
+            <label for="pm-ingredients">Ingredients &amp; Craft</label>
+            <input type="text" id="pm-ingredients">
+          </div>
+          <div class="adm-field">
+            <label for="pm-portion">Serving &amp; Portion</label>
+            <input type="text" id="pm-portion">
+          </div>
+        </div>
+        <div class="adm-form-grid-2">
+          <div class="adm-field">
+            <label for="pm-pairing">Best Paired With</label>
+            <input type="text" id="pm-pairing">
+          </div>
+          <div class="adm-field">
+            <label for="pm-available">Availability</label>
+            <select id="pm-available">
+              <option value="true">Available</option>
+              <option value="false">Sold Out</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.65rem; margin-top:1rem;">
+          <button type="button" id="pm-cancel" class="adm-btn adm-btn-outline">Cancel</button>
+          <button type="submit" class="adm-btn adm-btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="adm-toast" class="adm-toast" role="status" aria-live="polite"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
