@@ -1519,12 +1519,25 @@
     }
     @media (max-width: 639px) {
       .sig-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.78rem;
+        display: block;
+        column-count: 2;
+        column-gap: 0.78rem;
       }
-      .sig-img-wrap {
-        height: 215px;
+      .sig-card {
+        display: inline-flex;
+        width: 100%;
+        break-inside: avoid;
+        margin-bottom: 0.85rem;
       }
+      .sig-card[hidden] {
+        display: none;
+      }
+      .sig-card:nth-child(1) .sig-img-wrap { height: 225px; }
+      .sig-card:nth-child(2) .sig-img-wrap { height: 170px; }
+      .sig-card:nth-child(3) .sig-img-wrap { height: 185px; }
+      .sig-card:nth-child(4) .sig-img-wrap { height: 240px; }
+      .sig-card:nth-child(5) .sig-img-wrap { height: 205px; }
+      .sig-card:nth-child(6) .sig-img-wrap { height: 175px; }
       .sig-body {
         padding: 0.78rem 0.75rem 0.85rem;
       }
