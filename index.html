@@ -1344,8 +1344,7 @@
         grid-template-columns: 1fr 1fr;
         grid-template-areas:
           "roast brew"
-          "center center"
-          ". pastry";
+          "center center";
         gap: 1.15rem 0.85rem;
         align-items: start;
       }
@@ -1374,14 +1373,7 @@
         aspect-ratio: 1 / 1;
       }
       .cb-collage-item--pastry {
-        grid-area: pastry;
-        width: 95%;
-        justify-self: end;
-        margin-top: -0.65rem;
-        transform: rotate(-1deg);
-      }
-      .cb-collage-item--pastry .cb-collage-frame img {
-        aspect-ratio: 4 / 3;
+        display: none;
       }
       .cb-collage-note {
         font-size: 1.08rem;
