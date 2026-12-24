@@ -1517,6 +1517,36 @@
       grid-template-columns: 1fr;
       gap: 1.25rem;
     }
+    @media (max-width: 639px) {
+      .sig-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.78rem;
+      }
+      .sig-img-wrap {
+        height: 215px;
+      }
+      .sig-body {
+        padding: 0.78rem 0.75rem 0.85rem;
+      }
+      .sig-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.18rem;
+        margin-bottom: 0.35rem;
+      }
+      .sig-top-row h3 {
+        font-size: 0.96rem;
+        line-height: 1.22;
+      }
+      .sig-price {
+        font-size: 0.95rem;
+      }
+      .sig-add-btn {
+        padding: 0.58rem 0.65rem;
+        font-size: 0.8rem;
+        min-height: 38px;
+      }
+    }
     @media (min-width: 640px) {
       .sig-section {
         padding: 4rem 0 4.75rem;
