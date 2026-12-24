@@ -1939,6 +1939,67 @@
       color: #D4A373;
       min-height: 1.1em;
     }
+    .cb-newsletter-msg:empty {
+      display: none;
+    }
+    @media (max-width: 639px) {
+      .cb-footer-savoy {
+        padding: 1.45rem 0 3.75rem;
+      }
+      .cb-footer-top {
+        gap: 0.95rem;
+        padding-bottom: 0.95rem;
+      }
+      .cb-footer-brand-row {
+        margin-bottom: 0.45rem !important;
+      }
+      .cb-footer-brand-row img:first-child {
+        height: 38px !important;
+      }
+      .cb-footer-brand-row img:last-child {
+        height: 32px !important;
+      }
+      .cb-footer-tagline {
+        font-size: 0.82rem !important;
+        line-height: 1.4 !important;
+        max-width: 100% !important;
+      }
+      .cb-footer-savoy h4 {
+        font-size: 0.78rem !important;
+        margin-bottom: 0.45rem !important;
+      }
+      .cb-footer-savoy .footer-links {
+        gap: 0.45rem 0.9rem !important;
+        font-size: 0.86rem;
+      }
+      .cb-newsletter-form {
+        margin-top: 0;
+        padding: 0.22rem 0.22rem 0.22rem 0.85rem;
+      }
+      .cb-newsletter-form input {
+        font-size: 0.88rem;
+      }
+      .cb-newsletter-form button {
+        min-height: 34px;
+        padding: 0.4rem 0.95rem;
+        font-size: 0.8rem;
+      }
+      .cb-footer-bottom {
+        padding: 0.85rem 0 0 !important;
+        gap: 0.65rem !important;
+        flex-direction: column;
+        align-items: flex-start !important;
+      }
+      .cb-footer-savoy .social-links {
+        justify-content: flex-start !important;
+        gap: 0.85rem !important;
+        font-size: 0.82rem;
+      }
+      .cb-footer-savoy .social-link svg {
+        width: 18px;
+        height: 18px;
+      }
+    }
     @media (min-width: 640px) {
       .cb-footer-top {
         grid-template-columns: 1fr 1fr;
@@ -2576,11 +2637,11 @@
     <div class="container">
       <div class="cb-footer-top">
         <div>
-          <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:1rem;">
+          <div class="cb-footer-brand-row" style="display:flex; align-items:center; gap:0.85rem; margin-bottom:1rem;">
             <img src="images/cb-monogram.png" alt="CB Monogram" style="height:62px; width:auto;">
             <img src="images/coffeebilash-wordmark.png" alt="CoffeeBilash" style="height:52px; width:auto;">
           </div>
-          <p style="color:rgba(255,248,220,0.8); font-size:0.92rem; max-width:300px;">Small-batch roasted coffee &amp; scratch-baked pastries in the heart of our neighborhood.</p>
+          <p class="cb-footer-tagline" style="color:rgba(255,248,220,0.8); font-size:0.92rem; max-width:300px;">Small-batch roasted coffee &amp; scratch-baked pastries in the heart of our neighborhood.</p>
         </div>
         <div>
           <h4 style="color:#D4A373; font-size:0.9rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.8rem;">Explore</h4>
@@ -2601,7 +2662,7 @@
           <p class="cb-newsletter-msg" id="cb-newsletter-msg" role="status"></p>
         </div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding:1.4rem 0 3.6rem;">
+      <div class="cb-footer-bottom" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; padding:1.4rem 0 3.6rem;">
         <p class="footer-copy" style="font-size:0.86rem; color:rgba(255,248,220,0.72); margin:0;">&copy; 2026 CoffeeBilash. All rights reserved.</p>
         <div class="social-links">
         <a href="https://www.facebook.com/share/1KoNDwNBEK/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
