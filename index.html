@@ -975,6 +975,47 @@
     .cb-bento-card:hover .cb-bento-plus {
       transform: rotate(90deg) scale(1.08);
     }
+    @media (max-width: 599px) {
+      .cb-bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.78rem;
+      }
+      .cb-bento-1,
+      .cb-bento-4,
+      .cb-bento-5 {
+        grid-column: span 2;
+        min-height: 185px;
+      }
+      .cb-bento-2,
+      .cb-bento-3 {
+        min-height: 255px;
+      }
+      .cb-bento-2 .cb-bento-content,
+      .cb-bento-3 .cb-bento-content {
+        padding: 0.85rem;
+      }
+      .cb-bento-2 .cb-bento-content h3,
+      .cb-bento-3 .cb-bento-content h3 {
+        font-size: 0.96rem;
+        line-height: 1.25;
+        margin-bottom: 0.3rem;
+      }
+      .cb-bento-2 .cb-offer-badge,
+      .cb-bento-3 .cb-offer-badge {
+        top: 0.65rem;
+        left: 0.65rem;
+        font-size: 0.64rem;
+        padding: 0.22rem 0.52rem;
+      }
+      .cb-bento-2 .cb-bento-plus,
+      .cb-bento-3 .cb-bento-plus {
+        top: 0.65rem;
+        right: 0.65rem;
+        width: 28px;
+        height: 28px;
+        font-size: 1rem;
+      }
+    }
     @media (min-width: 600px) {
       .cb-bento-grid {
         grid-template-columns: repeat(2, 1fr);
