@@ -981,34 +981,43 @@
         gap: 0.78rem;
       }
       .cb-bento-1,
-      .cb-bento-4,
-      .cb-bento-5 {
+      .cb-bento-4 {
         grid-column: span 2;
         min-height: 185px;
       }
       .cb-bento-2,
-      .cb-bento-3 {
+      .cb-bento-3,
+      .cb-bento-5,
+      .cb-bento-6 {
         min-height: 255px;
       }
       .cb-bento-2 .cb-bento-content,
-      .cb-bento-3 .cb-bento-content {
+      .cb-bento-3 .cb-bento-content,
+      .cb-bento-5 .cb-bento-content,
+      .cb-bento-6 .cb-bento-content {
         padding: 0.85rem;
       }
       .cb-bento-2 .cb-bento-content h3,
-      .cb-bento-3 .cb-bento-content h3 {
+      .cb-bento-3 .cb-bento-content h3,
+      .cb-bento-5 .cb-bento-content h3,
+      .cb-bento-6 .cb-bento-content h3 {
         font-size: 0.96rem;
         line-height: 1.25;
         margin-bottom: 0.3rem;
       }
       .cb-bento-2 .cb-offer-badge,
-      .cb-bento-3 .cb-offer-badge {
+      .cb-bento-3 .cb-offer-badge,
+      .cb-bento-5 .cb-offer-badge,
+      .cb-bento-6 .cb-offer-badge {
         top: 0.65rem;
         left: 0.65rem;
         font-size: 0.64rem;
         padding: 0.22rem 0.52rem;
       }
       .cb-bento-2 .cb-bento-plus,
-      .cb-bento-3 .cb-bento-plus {
+      .cb-bento-3 .cb-bento-plus,
+      .cb-bento-5 .cb-bento-plus,
+      .cb-bento-6 .cb-bento-plus {
         top: 0.65rem;
         right: 0.65rem;
         width: 28px;
@@ -1023,9 +1032,6 @@
       }
       .cb-bento-card {
         min-height: 215px;
-      }
-      .cb-bento-5 {
-        grid-column: span 2;
       }
     }
     @media (min-width: 901px) {
@@ -1049,8 +1055,9 @@
       .cb-bento-1 { grid-column: span 5; min-height: 290px; }
       .cb-bento-2 { grid-column: span 4; min-height: 290px; }
       .cb-bento-3 { grid-column: span 3; min-height: 290px; }
-      .cb-bento-4 { grid-column: span 6; min-height: 230px; }
-      .cb-bento-5 { grid-column: span 6; min-height: 230px; }
+      .cb-bento-4 { grid-column: span 4; min-height: 230px; }
+      .cb-bento-5 { grid-column: span 4; min-height: 230px; }
+      .cb-bento-6 { grid-column: span 4; min-height: 230px; }
     }
     .cb-offer-countdown {
       display: inline-flex;
@@ -1156,14 +1163,18 @@
     }
     @media (max-width: 599px) {
       #special-offers .cb-bento-2 .cb-bento-content,
-      #special-offers .cb-bento-3 .cb-bento-content {
+      #special-offers .cb-bento-3 .cb-bento-content,
+      #special-offers .cb-bento-5 .cb-bento-content,
+      #special-offers .cb-bento-6 .cb-bento-content {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.25rem;
         padding: 0.65rem 0.8rem;
       }
       #special-offers .cb-bento-2 .cb-bento-content h3,
-      #special-offers .cb-bento-3 .cb-bento-content h3 {
+      #special-offers .cb-bento-3 .cb-bento-content h3,
+      #special-offers .cb-bento-5 .cb-bento-content h3,
+      #special-offers .cb-bento-6 .cb-bento-content h3 {
         font-size: 0.88rem;
       }
     }
@@ -2247,6 +2258,27 @@
               <div class="cb-offer-price-row">
                 <strong class="cb-offer-now">&#2547;520</strong>
                 <span class="cb-offer-old">&#2547;800</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cb-bento-card cb-bento-6" data-jump-filter="all">
+            <img class="cb-img-primary" src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=900&q=85" alt="Belgian Hot Cocoa & Cookie Combo" loading="lazy" decoding="async">
+            <img class="cb-img-hover" src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85" alt="" aria-hidden="true" decoding="async">
+            <div class="cb-bento-scrim"></div>
+            <span class="cb-offer-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <line x1="7" y1="7" x2="7.01" y2="7"/>
+              </svg>
+              <span>25% OFF</span>
+            </span>
+            <span class="cb-bento-plus" aria-hidden="true">+</span>
+            <div class="cb-bento-content">
+              <h3>Belgian Hot Cocoa &amp; Cookie</h3>
+              <div class="cb-offer-price-row">
+                <strong class="cb-offer-now">&#2547;360</strong>
+                <span class="cb-offer-old">&#2547;480</span>
               </div>
             </div>
           </div>
