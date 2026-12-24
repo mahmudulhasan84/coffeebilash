@@ -1336,7 +1336,80 @@
       }
     }
     @media (max-width: 959px) {
+      .cb-parallax-section {
+        padding: 2.75rem 0 3.25rem;
+      }
+      .cb-collage-stage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+          "roast brew"
+          "center center"
+          ". pastry";
+        gap: 1.15rem 0.85rem;
+        align-items: start;
+      }
+      .cb-collage-center {
+        grid-area: center;
+        padding: 0.35rem 0 0.25rem;
+      }
+      .cb-collage-cards-mobile {
+        display: contents;
+      }
+      .cb-collage-item--roast {
+        grid-area: roast;
+        margin-top: 1rem;
+        transform: rotate(-1.5deg);
+      }
+      .cb-collage-item--roast .cb-collage-frame img {
+        aspect-ratio: 1 / 1;
+      }
+      .cb-collage-item--brew {
+        grid-area: brew;
+        width: 88%;
+        justify-self: end;
+        transform: rotate(1.5deg);
+      }
+      .cb-collage-item--brew .cb-collage-frame img {
+        aspect-ratio: 1 / 1;
+      }
+      .cb-collage-item--pastry {
+        grid-area: pastry;
+        width: 95%;
+        justify-self: end;
+        margin-top: -0.65rem;
+        transform: rotate(-1deg);
+      }
+      .cb-collage-item--pastry .cb-collage-frame img {
+        aspect-ratio: 4 / 3;
+      }
+      .cb-collage-note {
+        font-size: 1.08rem;
+      }
       .cb-collage-logo-wm {
+        position: absolute;
+        pointer-events: none;
+        user-select: none;
+        z-index: 1;
+        width: 48px;
+        opacity: 0.2;
+      }
+      .cb-collage-logo-wm--cup {
+        top: 14px;
+        left: 44%;
+        transform: rotate(-10deg);
+      }
+      .cb-collage-logo-wm--bl {
+        bottom: 62px;
+        left: 16%;
+        transform: rotate(12deg);
+      }
+      .cb-collage-logo-wm--mr {
+        top: 52%;
+        right: 6%;
+        transform: rotate(-14deg);
+      }
+      .cb-collage-logo-wm--bc {
         display: none;
       }
     }
