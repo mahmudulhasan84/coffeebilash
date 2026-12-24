@@ -759,6 +759,22 @@
       }
     }
 
+    @media (max-width: 900px) {
+      .cb-chapter-panel[data-panel="1"] {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+      .cb-chapter-panel[data-panel="1"] .cb-panel-bg {
+        order: 1;
+      }
+      .cb-chapter-panel[data-panel="1"] .cb-panel-bg::after {
+        background: linear-gradient(270deg, #1A0F0A 0%, rgba(26, 15, 10, 0.55) 18%, transparent 45%);
+      }
+      .cb-chapter-panel[data-panel="1"] .cb-chapter-content {
+        order: 2;
+        padding: 1.15rem 1.15rem 1.15rem 0.75rem;
+      }
+    }
+
     @media (min-width: 901px) {
       .cb-spotlight {
         min-height: 100vh;
